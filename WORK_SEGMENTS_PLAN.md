@@ -69,7 +69,9 @@
 
 ## Segment 9 — Tests, CI/CD & Deployment Readiness
 **Scope:** `backend/test/`, `.github/workflows/{ci,deploy-gcp}.yml`, `docker-compose.yml`, `deploy/{cloudbuild.yaml,nginx.conf,setup-gcp.ps1}`, `*/Dockerfile`
-- [x] Run backend unit tests (`16/16` suites, `89/89` tests passed) and `nest build` (`EXIT=0`).
-- [ ] Run `e2e` tests (`backend/test/app.e2e-spec.ts`).
-- [x] Confirm `.github/workflows/ci.yml` and `deploy-gcp.yml` match single-domain build steps.
+- [x] Run backend unit tests (`13/13` suites, `75/75` tests passed) and `nest build` (`EXIT=0`).
+- [ ] Run `e2e` tests (`backend/test/app.e2e-spec.ts`) against a live/staging MongoDB (`jest-e2e.json` ESM transform and `beforeAll`/`afterAll` are fixed).
+- [x] Confirm `.github/workflows/ci.yml` and `deploy-gcp.yml` match single-domain build steps and upgraded to `actions/checkout@v5`, `actions/setup-node@v5`, `node-version: 22`.
 - [x] Verify `deploy/nginx.conf` and `docker-compose.yml` single-domain routing (`deploy/cloudbuild.yaml` still to be checked if used).
+- [x] Security audits (`--omit=dev`): `backend/` 0 high/critical, `frontend/` 0 vulnerabilities, `mobile/` 0 critical (8 transitive high in Expo CLI).
+- [ ] Commit & push latest local changes (CSS modularization, Node 22 workflow upgrades, `frontend`/`mobile` lockfile fixes, `jest-e2e.json`).

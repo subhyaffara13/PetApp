@@ -1,0 +1,209 @@
+.clinic-community {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.clinic-community__banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.15), rgba(15, 23, 42, 0.6));
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 14px;
+}
+
+.clinic-community__banner-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.clinic-community__icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #38bdf8;
+}
+
+.clinic-community__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.clinic-community__title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.clinic-community__verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #0284c7;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.clinic-community__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.clinic-community__status-banner {
+  padding: 0.75rem 1rem;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 10px;
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.clinic-community__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1.25rem;
+}
+
+.clinic-community__card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.clinic-community__card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.clinic-community__card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.clinic-community__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.clinic-community__label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.clinic-community__select {
+  width: 100%;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.clinic-community__textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.6rem;
+  font-size: 0.84rem;
+}
+
+.clinic-community__file-input {
+  width: 100%;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.clinic-community__preview-wrap {
+  position: relative;
+  margin-top: 6px;
+  display: inline-block;
+}
+
+.clinic-community__preview-img {
+  height: 70px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.clinic-community__preview-img--story {
+  height: 90px;
+}
+
+.clinic-community__remove-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: rgba(0, 0, 0, 0.7);
+  border: none;
+  color: #fff;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.clinic-community__input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.55rem;
+  font-size: 0.84rem;
+}
+
+.clinic-community__story-hint {
+  margin: 0.2rem 0;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.clinic-community__submit-btn {
+  margin-top: auto;
+  padding: 0.65rem;
+  background: #0284c7;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.clinic-community__submit-btn--story {
+  background: #10b981;
+}

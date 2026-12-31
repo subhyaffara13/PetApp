@@ -8,6 +8,7 @@ import { encryptMessage, decryptMessage } from '../../../utils/cryptoUtils';
 import type { UserProfileData } from './SocialProfileBar';
 
 import { API_URL } from '../../../config/api';
+import './DirectMessagesDrawer.css';
 
 interface MessageItem {
   _id: string;
@@ -165,80 +166,47 @@ export const DirectMessagesDrawer: React.FC<DirectMessagesDrawerProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="auth-modal-overlay" onClick={onClose} style={{ zIndex: 1050 }}>
+    <div className="auth-modal-overlay dm-drawer-overlay" onClick={onClose}>
       <div
-        className="auth-modal card animate-scale-up"
+        className="auth-modal card animate-scale-up dm-drawer"
         onClick={(e) => e.stopPropagation()}
-        style={{
-          width: '100%',
-          maxWidth: 520,
-          height: '85vh',
-          maxHeight: 680,
-          display: 'flex',
-          flexDirection: 'column',
-          padding: 0,
-          overflow: 'hidden',
-          borderRadius: 18,
-        }}
       >
         {/* Drawer Header */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '1rem 1.25rem',
-            borderBottom: '1px solid rgba(255,255,255,0.1)',
-            background: 'rgba(15,23,42,0.85)',
-            backdropFilter: 'blur(10px)',
-          }}
-        >
+        <div className="dm-drawer__header">
           {activePartner ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+            <div className="dm-drawer__partner-info">
               <button
                 type="button"
+                className="dm-drawer__back-btn"
                 onClick={() => setActivePartner(null)}
-                style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 0 }}
               >
                 <ArrowLeft size={18} />
               </button>
               <img
                 src={activePartner.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80'}
                 alt=""
-                style={{ width: 34, height: 34, borderRadius: '50%', objectFit: 'cover' }}
+                className="dm-drawer__partner-avatar"
               />
               <div>
-                <strong style={{ color: '#f8fafc', fontSize: '0.88rem', display: 'block' }}>{activePartner.name}</strong>
-                <span style={{ color: '#10b981', fontSize: '0.68rem', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                <strong className="dm-drawer__partner-name">{activePartner.name}</strong>
+                <span className="dm-drawer__e2ee-badge">
                   <Lock size={10} /> AES-GCM 256-bit Encrypted · Stored in Atlas
                 </span>
               </div>
             </div>
           ) : (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <div className="dm-drawer__title-group">
               <Lock size={18} color="#38bdf8" />
-              <h3 style={{ margin: 0, color: '#f8fafc', fontSize: '1rem', fontWeight: 800 }}>Encrypted Direct Messages</h3>
+              <h3 className="dm-drawer__title">Encrypted Direct Messages</h3>
             </div>
           )}
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <div className="dm-drawer__header-actions">
             {activePartner && (
               <button
                 type="button"
+                className="dm-drawer__report-btn"
                 onClick={() => onOpenReport(activePartner, getChatTranscriptSnippet())}
-                style={{
-                  background: 'rgba(239,68,68,0.12)',
-                  border: '1px solid rgba(239,68,68,0.25)',
-                  color: '#ef4444',
-                  borderRadius: 6,
-                  padding: '3px 8px',
-                  fontSize: '0.72rem',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '3px',
-                }}
               >
                 <ShieldAlert size={12} /> Report
               </button>
@@ -252,31 +220,18 @@ export const DirectMessagesDrawer: React.FC<DirectMessagesDrawerProps> = ({
         {/* Content Body */}
         {!activePartner ? (
           /* Conversations List */
-          <div style={{ flex: 1, overflowY: 'auto', padding: '0.75rem' }}>
+          <div className="dm-drawer__list-body">
             {/* Anti-Bloat Storage Optimization Pill */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                background: 'rgba(56,189,248,0.08)',
-                border: '1px solid rgba(56,189,248,0.2)',
-                borderRadius: 10,
-                padding: '0.5rem 0.75rem',
-                marginBottom: '0.65rem',
-                fontSize: '0.72rem',
-                color: '#94a3b8',
-              }}
-            >
-              <Database size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
+            <div className="dm-drawer__storage-pill">
+              <Database size={14} color="#38bdf8" className="dm-drawer__storage-icon" />
               <span>Optimized storage: O(1) conversation indexing with auto-pruned history in MongoDB Atlas.</span>
             </div>
 
             {conversations.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#94a3b8' }}>
-                <Sparkles size={32} style={{ margin: '0 auto 0.5rem', opacity: 0.5 }} />
-                <p style={{ margin: 0, fontSize: '0.85rem' }}>No conversations yet.</p>
-                <p style={{ fontSize: '0.75rem', color: '#64748b' }}>Search any pet parent or click "Message" on their profile to start chatting.</p>
+              <div className="dm-drawer__empty">
+                <Sparkles size={32} className="dm-drawer__empty-icon" />
+                <p className="dm-drawer__empty-title">No conversations yet.</p>
+                <p className="dm-drawer__empty-subtitle">Search any pet parent or click "Message" on their profile to start chatting.</p>
               </div>
             ) : (
               conversations.map((conv) => (
@@ -294,55 +249,33 @@ export const DirectMessagesDrawer: React.FC<DirectMessagesDrawerProps> = ({
                       postsCount: 0,
                     })
                   }
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.75rem',
-                    padding: '0.75rem',
-                    borderRadius: 12,
-                    cursor: 'pointer',
-                    background: conv.unreadCount > 0 ? 'rgba(56,189,248,0.08)' : 'rgba(255,255,255,0.03)',
-                    border: conv.unreadCount > 0 ? '1px solid rgba(56,189,248,0.25)' : '1px solid transparent',
-                    marginBottom: '0.4rem',
-                    transition: 'background 0.15s',
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255,255,255,0.08)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = conv.unreadCount > 0 ? 'rgba(56,189,248,0.08)' : 'rgba(255,255,255,0.03)')}
+                  className={`dm-drawer__conv-item ${conv.unreadCount > 0 ? 'dm-drawer__conv-item--unread' : ''}`}
                 >
                   <img
                     src={conv.partnerAvatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80'}
                     alt=""
-                    style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover' }}
+                    className="dm-drawer__conv-avatar"
                   />
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <strong style={{ color: '#f8fafc', fontSize: '0.85rem' }}>{conv.partnerName}</strong>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <div className="dm-drawer__conv-content">
+                    <div className="dm-drawer__conv-top">
+                      <strong className="dm-drawer__conv-name">{conv.partnerName}</strong>
+                      <div className="dm-drawer__conv-meta">
                         {conv.unreadCount > 0 && (
-                          <span
-                            style={{
-                              background: '#38bdf8',
-                              color: '#0f172a',
-                              borderRadius: '10px',
-                              padding: '1px 6px',
-                              fontSize: '0.68rem',
-                              fontWeight: 800,
-                            }}
-                          >
+                          <span className="dm-drawer__unread-badge">
                             {conv.unreadCount}
                           </span>
                         )}
-                        <span style={{ color: '#64748b', fontSize: '0.68rem' }}>
+                        <span className="dm-drawer__conv-time">
                           {new Date(conv.lastMessageAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.2rem' }}>
-                      <p style={{ margin: 0, color: conv.unreadCount > 0 ? '#38bdf8' : '#94a3b8', fontWeight: conv.unreadCount > 0 ? 600 : 400, fontSize: '0.75rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div className="dm-drawer__conv-bottom">
+                      <p className={`dm-drawer__conv-preview ${conv.unreadCount > 0 ? 'dm-drawer__conv-preview--unread' : ''}`}>
                         🔒 Encrypted Message
                       </p>
                       {conv.messageCount > 0 && (
-                        <span style={{ color: '#64748b', fontSize: '0.66rem' }}>
+                        <span className="dm-drawer__conv-count">
                           {conv.messageCount} msgs
                         </span>
                       )}
@@ -354,11 +287,11 @@ export const DirectMessagesDrawer: React.FC<DirectMessagesDrawerProps> = ({
           </div>
         ) : (
           /* Active Chat Thread */
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-            <div style={{ flex: 1, overflowY: 'auto', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+          <div className="dm-drawer__thread">
+            <div className="dm-drawer__messages">
               {messages.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '2rem 1rem', color: '#94a3b8', fontSize: '0.82rem' }}>
-                  <Lock size={20} color="#10b981" style={{ margin: '0 auto 0.4rem' }} />
+                <div className="dm-drawer__thread-empty">
+                  <Lock size={20} color="#10b981" className="dm-drawer__thread-empty-icon" />
                   Messages in this conversation are end-to-end encrypted with AES-GCM. No third parties, including PetSOS servers, can read them.
                 </div>
               ) : (
@@ -367,36 +300,22 @@ export const DirectMessagesDrawer: React.FC<DirectMessagesDrawerProps> = ({
                   return (
                     <div
                       key={m._id}
-                      style={{
-                        alignSelf: isMe ? 'flex-end' : 'flex-start',
-                        maxWidth: '78%',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: isMe ? 'flex-end' : 'flex-start',
-                      }}
+                      className={`dm-drawer__msg-row ${isMe ? 'dm-drawer__msg-row--me' : 'dm-drawer__msg-row--other'}`}
                     >
                       <div
-                        style={{
-                          background: isMe ? 'linear-gradient(135deg, #0284c7, #0369a1)' : 'rgba(255,255,255,0.08)',
-                          color: '#f8fafc',
-                          padding: '0.6rem 0.85rem',
-                          borderRadius: isMe ? '14px 14px 2px 14px' : '14px 14px 14px 2px',
-                          fontSize: '0.84rem',
-                          lineHeight: 1.35,
-                          wordBreak: 'break-word',
-                        }}
+                        className={`dm-drawer__msg-bubble ${isMe ? 'dm-drawer__msg-bubble--me' : 'dm-drawer__msg-bubble--other'}`}
                       >
                         {m.mediaUrl && (
                           <img
                             src={m.mediaUrl}
                             alt=""
-                            style={{ width: '100%', borderRadius: 8, maxHeight: 180, objectFit: 'cover', marginBottom: '0.35rem' }}
+                            className="dm-drawer__msg-media"
                           />
                         )}
                         {m.decryptedText}
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: 2 }}>
-                        <span style={{ fontSize: '0.64rem', color: '#64748b' }}>
+                      <div className="dm-drawer__msg-footer">
+                        <span className="dm-drawer__msg-time">
                           {new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                         {isMe && (
@@ -412,10 +331,10 @@ export const DirectMessagesDrawer: React.FC<DirectMessagesDrawerProps> = ({
 
             {/* Photo Attachment Preview */}
             {activeImageUrl && (
-              <div style={{ padding: '0.5rem 1rem', background: 'rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <img src={activeImageUrl} alt="preview" style={{ width: 44, height: 44, borderRadius: 6, objectFit: 'cover' }} />
-                <span style={{ fontSize: '0.75rem', color: '#38bdf8' }}>Photo attached</span>
-                <button type="button" onClick={clearImage} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer' }}>
+              <div className="dm-drawer__attachment-bar">
+                <img src={activeImageUrl} alt="preview" className="dm-drawer__attachment-img" />
+                <span className="dm-drawer__attachment-label">Photo attached</span>
+                <button type="button" onClick={clearImage} className="dm-drawer__attachment-remove">
                   <X size={14} />
                 </button>
               </div>
@@ -424,18 +343,11 @@ export const DirectMessagesDrawer: React.FC<DirectMessagesDrawerProps> = ({
             {/* Message Input Box */}
             <form
               onSubmit={handleSendMessage}
-              style={{
-                padding: '0.75rem 1rem',
-                borderTop: '1px solid rgba(255,255,255,0.1)',
-                background: 'rgba(15,23,42,0.9)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-              }}
+              className="dm-drawer__form"
             >
-              <label style={{ cursor: 'pointer', color: '#94a3b8' }}>
+              <label className="dm-drawer__upload-label">
                 <ImageIcon size={18} />
-                <input type="file" accept="image/*" onChange={handleFileChange} style={{ display: 'none' }} />
+                <input type="file" accept="image/*" onChange={handleFileChange} className="dm-drawer__hidden-input" />
               </label>
 
               <input
@@ -443,33 +355,13 @@ export const DirectMessagesDrawer: React.FC<DirectMessagesDrawerProps> = ({
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder={isUploading ? 'Uploading photo...' : 'Type an encrypted message...'}
-                style={{
-                  flex: 1,
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  borderRadius: 20,
-                  padding: '0.5rem 0.85rem',
-                  color: '#f8fafc',
-                  fontSize: '0.84rem',
-                  outline: 'none',
-                }}
+                className="dm-drawer__input"
               />
 
               <button
                 type="submit"
                 disabled={(!inputText.trim() && !activeImageUrl) || isSending || isUploading}
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: '50%',
-                  background: (!inputText.trim() && !activeImageUrl) ? 'rgba(255,255,255,0.1)' : '#38bdf8',
-                  color: '#0f172a',
-                  border: 'none',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                }}
+                className={`dm-drawer__send-btn ${(!inputText.trim() && !activeImageUrl) ? 'dm-drawer__send-btn--empty' : ''}`}
               >
                 <Send size={15} />
               </button>

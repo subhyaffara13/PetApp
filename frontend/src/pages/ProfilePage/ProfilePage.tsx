@@ -211,36 +211,11 @@ export const ProfilePage = () => {
       />
 
       {!editingPet && !selectedPet && (
-        <div
-          className="profile-tabs-nav"
-          style={{
-            display: 'flex',
-            gap: '0.65rem',
-            marginBottom: '1.25rem',
-            borderBottom: '1px solid var(--color-border)',
-            paddingBottom: '0.65rem',
-            overflowX: 'auto',
-          }}
-        >
+        <div className="profile-tabs-nav">
           <button
             type="button"
             className={`profile-tab-pill ${activeTab === 'pets' ? 'profile-tab-pill--active' : ''}`}
             onClick={() => setActiveTab('pets')}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              padding: '0.5rem 1.1rem',
-              borderRadius: '9999px',
-              border: activeTab === 'pets' ? '1px solid var(--color-primary, #38bdf8)' : '1px solid var(--color-border)',
-              background: activeTab === 'pets' ? 'rgba(56, 189, 248, 0.15)' : 'var(--color-bg-elevated)',
-              color: activeTab === 'pets' ? 'var(--color-primary, #38bdf8)' : 'var(--color-text-secondary)',
-              fontWeight: 700,
-              fontSize: '0.85rem',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease',
-              whiteSpace: 'nowrap',
-            }}
           >
             🐾 Active Pets ({pets.length})
           </button>
@@ -249,21 +224,6 @@ export const ProfilePage = () => {
             type="button"
             className={`profile-tab-pill ${activeTab === 'archived' ? 'profile-tab-pill--active' : ''}`}
             onClick={() => setActiveTab('archived')}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              padding: '0.5rem 1.1rem',
-              borderRadius: '9999px',
-              border: activeTab === 'archived' ? '1px solid var(--color-primary, #38bdf8)' : '1px solid var(--color-border)',
-              background: activeTab === 'archived' ? 'rgba(56, 189, 248, 0.15)' : 'var(--color-bg-elevated)',
-              color: activeTab === 'archived' ? 'var(--color-primary, #38bdf8)' : 'var(--color-text-secondary)',
-              fontWeight: 700,
-              fontSize: '0.85rem',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease',
-              whiteSpace: 'nowrap',
-            }}
           >
             🗄️ Archived Pets
           </button>

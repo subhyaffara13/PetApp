@@ -1,0 +1,238 @@
+.community-reports {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.community-reports__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.community-reports__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.community-reports__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.community-reports__filters {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.community-reports__filter-btn {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.community-reports__filter-btn--active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
+.community-reports__empty {
+  text-align: center;
+  padding: 3rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+}
+
+.community-reports__empty-icon {
+  margin: 0 auto 0.5rem;
+  opacity: 0.8;
+}
+
+.community-reports__empty-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.community-reports__empty-text {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+}
+
+.community-reports__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.community-reports__card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.community-reports__card--pending {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.community-reports__card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.community-reports__meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.community-reports__reason-badge {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.community-reports__time {
+  font-size: 0.74rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.community-reports__reported-user {
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+.community-reports__reported-name {
+  color: #f59e0b;
+}
+
+.community-reports__reporter {
+  color: #94a3b8;
+  font-size: 0.78rem;
+  margin-left: 0.5rem;
+}
+
+.community-reports__status-badge {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+}
+
+.community-reports__status-badge--pending {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.community-reports__status-badge--action_taken {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.community-reports__details {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.community-reports__transcript-box {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.community-reports__transcript-title {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #38bdf8;
+  margin-bottom: 0.4rem;
+}
+
+.community-reports__transcript-pre {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  white-space: pre-wrap;
+  font-family: monospace;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.community-reports__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.community-reports__action-btn {
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.community-reports__action-btn--block {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+}
+
+.community-reports__action-btn--approve {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #10b981;
+}
+
+.community-reports__action-btn--dismiss {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  font-weight: 700;
+}

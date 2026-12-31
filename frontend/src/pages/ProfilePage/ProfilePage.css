@@ -300,3 +300,35 @@
   color: #94a3b8;
   font-weight: 700;
 }
+
+/* Profile Tabs Navigation */
+.profile-tabs-nav {
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.65rem;
+  overflow-x: auto;
+}
+
+.profile-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.profile-tab-pill--active {
+  border-color: var(--color-primary, #38bdf8);
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--color-primary, #38bdf8);
+}

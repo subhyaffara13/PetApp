@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ShieldAlert, UserX, CheckCircle, Clock, MessageSquare } from 'lucide-react';
+import './CommunityReportsTab.css';
 
 export interface CommunityReportItem {
   id: string;
@@ -27,36 +28,26 @@ export const CommunityReportsTab: React.FC<CommunityReportsTabProps> = ({ report
   const pendingCount = reports.filter((r) => r.status === 'pending').length;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+    <div className="community-reports">
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+      <div className="community-reports__header">
         <div>
-          <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <h2 className="community-reports__title">
             <ShieldAlert size={22} color="#ef4444" /> Community Safety & Harassment Reports
           </h2>
-          <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: '#94a3b8' }}>
+          <p className="community-reports__subtitle">
             Review user reports, inspect attached encrypted chat transcripts, and enforce platform safety rules
           </p>
         </div>
 
         {/* Filter Pills */}
-        <div style={{ display: 'flex', gap: '0.4rem' }}>
+        <div className="community-reports__filters">
           {(['all', 'pending', 'action_taken', 'dismissed'] as const).map((f) => (
             <button
               key={f}
               type="button"
               onClick={() => setFilter(f)}
-              style={{
-                padding: '4px 12px',
-                borderRadius: 20,
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                border: '1px solid',
-                borderColor: filter === f ? '#38bdf8' : 'rgba(255,255,255,0.1)',
-                background: filter === f ? 'rgba(56,189,248,0.15)' : 'rgba(255,255,255,0.03)',
-                color: filter === f ? '#38bdf8' : '#94a3b8',
-                cursor: 'pointer',
-              }}
+              className={`community-reports__filter-btn ${filter === f ? 'community-reports__filter-btn--active' : ''}`}
             >
               {f === 'all' && `All (${reports.length})`}
               {f === 'pending' && `Pending (${pendingCount})`}
@@ -69,75 +60,45 @@ export const CommunityReportsTab: React.FC<CommunityReportsTabProps> = ({ report
 
       {/* Reports List */}
       {filtered.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '3rem', background: 'rgba(255,255,255,0.02)', borderRadius: 12, border: '1px dashed rgba(255,255,255,0.1)', color: '#94a3b8' }}>
-          <CheckCircle size={36} color="#10b981" style={{ margin: '0 auto 0.5rem', opacity: 0.8 }} />
-          <p style={{ margin: 0, fontSize: '0.9rem', fontWeight: 700, color: '#f8fafc' }}>No safety reports found</p>
-          <p style={{ margin: '0.2rem 0 0', fontSize: '0.78rem' }}>Community conversations and interactions are healthy.</p>
+        <div className="community-reports__empty">
+          <CheckCircle size={36} color="#10b981" className="community-reports__empty-icon" />
+          <p className="community-reports__empty-title">No safety reports found</p>
+          <p className="community-reports__empty-text">Community conversations and interactions are healthy.</p>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+        <div className="community-reports__list">
           {filtered.map((report) => (
             <div
               key={report.id}
-              style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: `1px solid ${report.status === 'pending' ? 'rgba(239,68,68,0.3)' : 'rgba(255,255,255,0.08)'}`,
-                borderRadius: 12,
-                padding: '1.15rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.75rem',
-              }}
+              className={`community-reports__card ${report.status === 'pending' ? 'community-reports__card--pending' : ''}`}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <div className="community-reports__card-top">
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-                    <span
-                      style={{
-                        background: 'rgba(239,68,68,0.15)',
-                        color: '#ef4444',
-                        border: '1px solid rgba(239,68,68,0.3)',
-                        borderRadius: 6,
-                        padding: '2px 8px',
-                        fontSize: '0.72rem',
-                        fontWeight: 800,
-                        textTransform: 'uppercase',
-                      }}
-                    >
+                  <div className="community-reports__meta-row">
+                    <span className="community-reports__reason-badge">
                       {report.reason.replace('_', ' ')}
                     </span>
-                    <span style={{ fontSize: '0.74rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                    <span className="community-reports__time">
                       <Clock size={11} /> {report.createdAt}
                     </span>
                   </div>
-                  <strong style={{ color: '#f8fafc', fontSize: '0.95rem' }}>
-                    Reported User: <span style={{ color: '#f59e0b' }}>{report.reportedUserName || report.reportedUserId}</span>
+                  <strong className="community-reports__reported-user">
+                    Reported User: <span className="community-reports__reported-name">{report.reportedUserName || report.reportedUserId}</span>
                   </strong>
-                  <span style={{ color: '#94a3b8', fontSize: '0.78rem', marginLeft: '0.5rem' }}>
+                  <span className="community-reports__reporter">
                     (Filed by: {report.reporterName || report.reporterId})
                   </span>
                 </div>
 
                 {/* Status Badge */}
                 <span
-                  style={{
-                    padding: '3px 10px',
-                    borderRadius: 12,
-                    fontSize: '0.72rem',
-                    fontWeight: 800,
-                    background:
-                      report.status === 'pending'
-                        ? 'rgba(239,68,68,0.15)'
-                        : report.status === 'action_taken'
-                        ? 'rgba(16,185,129,0.15)'
-                        : 'rgba(255,255,255,0.06)',
-                    color:
-                      report.status === 'pending'
-                        ? '#ef4444'
-                        : report.status === 'action_taken'
-                        ? '#10b981'
-                        : '#94a3b8',
-                  }}
+                  className={`community-reports__status-badge ${
+                    report.status === 'pending'
+                      ? 'community-reports__status-badge--pending'
+                      : report.status === 'action_taken'
+                      ? 'community-reports__status-badge--action_taken'
+                      : ''
+                  }`}
                 >
                   {report.status.toUpperCase()}
                 </span>
@@ -145,41 +106,29 @@ export const CommunityReportsTab: React.FC<CommunityReportsTabProps> = ({ report
 
               {/* Report Description */}
               {report.details && (
-                <div style={{ background: 'rgba(0,0,0,0.25)', padding: '0.65rem 0.85rem', borderRadius: 8, fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.4 }}>
+                <div className="community-reports__details">
                   <strong>Reporter Notes:</strong> {report.details}
                 </div>
               )}
 
               {/* Attached Decrypted Chat Transcript */}
               {report.chatTranscriptSnippet && (
-                <div style={{ background: 'rgba(15,23,42,0.8)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, padding: '0.75rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.76rem', fontWeight: 800, color: '#38bdf8', marginBottom: '0.4rem' }}>
+                <div className="community-reports__transcript-box">
+                  <div className="community-reports__transcript-title">
                     <MessageSquare size={13} /> Attached Decrypted Chat Transcript:
                   </div>
-                  <pre style={{ margin: 0, fontSize: '0.75rem', color: '#94a3b8', whiteSpace: 'pre-wrap', fontFamily: 'monospace', maxHeight: 120, overflowY: 'auto' }}>
+                  <pre className="community-reports__transcript-pre">
                     {report.chatTranscriptSnippet}
                   </pre>
                 </div>
               )}
 
               {/* Admin Actions */}
-              <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.25rem', flexWrap: 'wrap' }}>
+              <div className="community-reports__actions">
                 <button
                   type="button"
                   onClick={() => onAction(report.id, 'block_user')}
-                  style={{
-                    background: 'rgba(239,68,68,0.15)',
-                    border: '1px solid rgba(239,68,68,0.4)',
-                    color: '#ef4444',
-                    borderRadius: 6,
-                    padding: '5px 12px',
-                    fontSize: '0.76rem',
-                    fontWeight: 800,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                  }}
+                  className="community-reports__action-btn community-reports__action-btn--block"
                 >
                   <UserX size={13} /> Block Reported User
                 </button>
@@ -187,19 +136,7 @@ export const CommunityReportsTab: React.FC<CommunityReportsTabProps> = ({ report
                 <button
                   type="button"
                   onClick={() => onAction(report.id, 'action_taken')}
-                  style={{
-                    background: 'rgba(16,185,129,0.15)',
-                    border: '1px solid rgba(16,185,129,0.4)',
-                    color: '#10b981',
-                    borderRadius: 6,
-                    padding: '5px 12px',
-                    fontSize: '0.76rem',
-                    fontWeight: 800,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                  }}
+                  className="community-reports__action-btn community-reports__action-btn--approve"
                 >
                   <CheckCircle size={13} /> Mark Action Taken
                 </button>
@@ -207,16 +144,7 @@ export const CommunityReportsTab: React.FC<CommunityReportsTabProps> = ({ report
                 <button
                   type="button"
                   onClick={() => onAction(report.id, 'dismiss')}
-                  style={{
-                    background: 'rgba(255,255,255,0.05)',
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    color: '#94a3b8',
-                    borderRadius: 6,
-                    padding: '5px 12px',
-                    fontSize: '0.76rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                  }}
+                  className="community-reports__action-btn community-reports__action-btn--dismiss"
                 >
                   Dismiss
                 </button>

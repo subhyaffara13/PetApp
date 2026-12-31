@@ -6,6 +6,7 @@ import { useToast } from '../../../context/ToastContext';
 import type { UserProfileData } from './SocialProfileBar';
 
 import { API_URL } from '../../../config/api';
+import './ReportSafetyModal.css';
 
 interface ReportSafetyModalProps {
   reportedUser: UserProfileData;
@@ -53,16 +54,15 @@ export const ReportSafetyModal: React.FC<ReportSafetyModalProps> = ({
   };
 
   return (
-    <div className="auth-modal-overlay" onClick={onClose} style={{ zIndex: 1100 }}>
+    <div className="auth-modal-overlay report-modal-overlay" onClick={onClose}>
       <div
-        className="auth-modal card animate-scale-up"
+        className="auth-modal card animate-scale-up report-modal"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: 440, padding: '1.75rem', width: '100%' }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="report-modal__header">
+          <div className="report-modal__title-group">
             <ShieldAlert size={20} color="#ef4444" />
-            <h3 style={{ margin: 0, color: '#f8fafc', fontSize: '1.1rem', fontWeight: 800 }}>Report User or Chat</h3>
+            <h3 className="report-modal__title">Report User or Chat</h3>
           </div>
           <button type="button" className="btn btn-ghost btn-icon btn-sm" onClick={onClose}>
             <X size={18} />
@@ -70,47 +70,38 @@ export const ReportSafetyModal: React.FC<ReportSafetyModalProps> = ({
         </div>
 
         {submitted ? (
-          <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
-            <CheckCircle2 size={48} color="#10b981" style={{ margin: '0 auto 1rem' }} />
-            <h4 style={{ color: '#f8fafc', margin: '0 0 0.5rem' }}>Report Received</h4>
-            <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: 0 }}>
+          <div className="report-modal__success">
+            <CheckCircle2 size={48} color="#10b981" className="report-modal__success-icon" />
+            <h4 className="report-modal__success-title">Report Received</h4>
+            <p className="report-modal__success-text">
               Our safety and moderation team has received your report against <strong>{reportedUser.name}</strong>.
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.82rem' }}>
+          <form onSubmit={handleSubmit} className="report-modal__form">
+            <p className="report-modal__intro">
               Reporting <strong>{reportedUser.name}</strong> ({reportedUser.handle}). All reports are reviewed by PetSOS admins within 24 hours.
             </p>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.35rem' }}>
+              <label className="report-modal__label">
                 Reason for Report
               </label>
               <select
                 value={reason}
                 onChange={(e) => setReason(e.target.value as any)}
-                style={{
-                  width: '100%',
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.15)',
-                  borderRadius: 8,
-                  padding: '0.5rem',
-                  color: '#f8fafc',
-                  fontSize: '0.85rem',
-                  outline: 'none',
-                }}
+                className="report-modal__select"
               >
-                <option value="harassment" style={{ background: '#0f172a' }}>Harassment / Threatening Behavior</option>
-                <option value="spam" style={{ background: '#0f172a' }}>Spam or Bot Activity</option>
-                <option value="scam" style={{ background: '#0f172a' }}>Scam or Fraudulent Pet Listing</option>
-                <option value="inappropriate_content" style={{ background: '#0f172a' }}>Inappropriate or Graphic Content</option>
-                <option value="other" style={{ background: '#0f172a' }}>Other Violation</option>
+                <option value="harassment" className="report-modal__option">Harassment / Threatening Behavior</option>
+                <option value="spam" className="report-modal__option">Spam or Bot Activity</option>
+                <option value="scam" className="report-modal__option">Scam or Fraudulent Pet Listing</option>
+                <option value="inappropriate_content" className="report-modal__option">Inappropriate or Graphic Content</option>
+                <option value="other" className="report-modal__option">Other Violation</option>
               </select>
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.35rem' }}>
+              <label className="report-modal__label">
                 Additional Details (Optional)
               </label>
               <textarea
@@ -118,28 +109,19 @@ export const ReportSafetyModal: React.FC<ReportSafetyModalProps> = ({
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder="Explain what happened..."
                 rows={3}
-                style={{
-                  width: '100%',
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.15)',
-                  borderRadius: 8,
-                  padding: '0.5rem',
-                  color: '#f8fafc',
-                  fontSize: '0.85rem',
-                  outline: 'none',
-                }}
+                className="report-modal__textarea"
               />
             </div>
 
             {chatTranscriptSnippet && (
-              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', cursor: 'pointer', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', padding: '0.6rem', borderRadius: 8 }}>
+              <label className="report-modal__attach-label">
                 <input
                   type="checkbox"
                   checked={attachChat}
                   onChange={(e) => setAttachChat(e.target.checked)}
-                  style={{ marginTop: 2 }}
+                  className="report-modal__attach-checkbox"
                 />
-                <span style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>
+                <span className="report-modal__attach-text">
                   <strong>Attach recent chat transcript:</strong> Securely share the message log with moderators to verify harassment or scams.
                 </span>
               </label>
@@ -148,20 +130,7 @@ export const ReportSafetyModal: React.FC<ReportSafetyModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              style={{
-                padding: '0.75rem',
-                background: 'linear-gradient(135deg, #ef4444, #dc2626)',
-                border: 'none',
-                borderRadius: 8,
-                color: '#fff',
-                fontWeight: 800,
-                fontSize: '0.9rem',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.4rem',
-              }}
+              className="report-modal__submit-btn"
             >
               <Send size={16} /> {isSubmitting ? 'Submitting Report...' : 'Submit Report'}
             </button>

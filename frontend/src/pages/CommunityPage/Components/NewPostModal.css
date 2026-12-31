@@ -1,0 +1,247 @@
+.new-post__header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.new-post__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.new-post__subtitle {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.post-mode-toggle.new-post__mode-toggle {
+  margin-bottom: 1.25rem;
+}
+
+.form-group.new-post__pet-box {
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  padding: 0.85rem;
+  border-radius: 12px;
+}
+
+.new-post__pet-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.new-post__pet-box-label {
+  color: #38bdf8;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.btn.new-post__other-animal-btn {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.new-post__pet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.new-post__pet-chip {
+  padding: 0.45rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.15s ease;
+}
+
+.new-post__pet-chip--selected {
+  border: 1.5px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+}
+
+.new-post__pet-breed {
+  opacity: 0.7;
+  font-size: 0.72rem;
+}
+
+.new-post__species-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn.new-post__select-pets-btn {
+  color: #38bdf8;
+  font-size: 0.75rem;
+}
+
+.new-post__species-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.new-post__species-btn {
+  padding: 0.45rem 0.3rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.new-post__species-btn--selected {
+  border: 2px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+.input.new-post__breed-select {
+  margin-top: 0.25rem;
+}
+
+.input.new-post__custom-breed-input {
+  margin-top: 0.4rem;
+}
+
+.new-post__mention-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.new-post__mention-icon {
+  color: var(--color-accent-coral);
+}
+
+.new-post__hidden-input {
+  display: none;
+}
+
+.new-post__media-preview {
+  position: relative;
+  margin-bottom: 0.5rem;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.new-post__media-video {
+  width: 100%;
+  max-height: 240px;
+  background: #000;
+  object-fit: contain;
+}
+
+.new-post__media-img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+.new-post__upload-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.new-post__upload-spinner {
+  color: #38bdf8;
+}
+
+.new-post__upload-text {
+  color: #f1f5f9;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.new-post__remove-media-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  border: none;
+  color: #fff;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.new-post__upload-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.new-post__upload-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  color: var(--color-primary, #38bdf8);
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.new-post__upload-btn--video {
+  background: rgba(249, 115, 22, 0.08);
+  border-color: rgba(249, 115, 22, 0.3);
+  color: #f97316;
+}
+
+.new-post__upload-error {
+  color: #ef4444;
+  font-size: 0.75rem;
+  margin: 0 0 0.4rem;
+}
+
+.new-post__sample-hint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin: 0 0 0.4rem;
+}
+
+.modal-actions.new-post__modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}

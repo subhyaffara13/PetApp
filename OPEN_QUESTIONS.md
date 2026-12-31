@@ -1,17 +1,24 @@
-# PetSOS Fullstack — Open Questions & Status
+# PetSOS Fullstack — Session Handoff & Open Questions
 
-## Resolved
-1. **Isolated Donation Path & v1 Purchases Tab:**
-   - Moved `PastPurchasesSection.tsx` to `version2-modules/` and removed the `purchases` tab from `ProfilePage.tsx`.
-   - Added standalone `POST /shelters/donations/confirm` in `backend/src/shelters/shelters.controller.ts` and pointed `ShelterDonationModal.tsx` to it (completely separate from store sales).
-2. **Mobile Store Portal Switcher:**
-   - Removed the `Store Merchant Portal` option from `mobile/src/components/HeaderBar.tsx`.
-3. **Legacy `5174–5176` Defaults:**
-   - Removed `CLINIC_PORTAL_URL`, `STORE_PORTAL_URL`, `ADMIN_PORTAL_URL` from `backend/src/config/env.ts` and legacy portal origins from `backend/src/utils/cors.ts`.
-4. **Deployment Guide:**
-   - Updated `deploy/GCP_GITHUB_DEPLOYMENT_GUIDE.md` for single-domain Cloud Run deployment (`petsos-frontend` + `petsos-api`).
-5. **Production Domain / Secrets:** Confirmed configured in GCP/GitHub.
+> Last updated: 2026-12-31. Production URL: `https://petsos-837846168269.europe-west1.run.app/` (`200 OK`).
 
-## Next Focus (From Point 7)
-- **UI Modularity & CSS Standardization:** Extract shared UI patterns into reusable components with dedicated per-component `.css` files (removing inline styles like those in `ProfilePage.tsx`, etc.) without breaking changes.
-- **Gemini AI Chat Fix (`backend/src/chat/chat.service.ts`):** Fix `getGenerativeModel({ model, systemInstruction: fullSystemPrompt })` instead of injecting a fake English `user`/`model` turn in `startChat({ history })`, and sanitize alternating `user`/`model` history so Gemini responds naturally in the user's language (Hebrew, Arabic, English, etc.).
+## Completed & Pushed to `main`
+- **`7dd44c8`:** Single-domain portal consolidation (`archive/`), v2 Store/Marketplace deferral (`version2-modules/` covering frontend, mobile, and backend `marketplace` + `delivery-management`), isolated `POST /shelters/donations/confirm`, mobile `HeaderBar` cleanup, legacy `5174–5176` URL cleanup, and Gemini `systemInstruction` + history sanitization fix in `backend/src/chat/chat.service.ts`.
+- **`b7ae247`:** `backend/package-lock.json` updated via `npm audit fix` (0 high/critical vulnerabilities in production deps).
+
+## Completed Locally (Ready to Commit & Push Next Session)
+- **CI Node 22 Upgrades:** `.github/workflows/ci.yml` and `.github/workflows/deploy-gcp.yml` updated to `actions/checkout@v5`, `actions/setup-node@v5`, and `node-version: 22`.
+- **Security Audit Fixes:**
+  - `frontend/package-lock.json`: **0 vulnerabilities** (`found 0 vulnerabilities`).
+  - `mobile/package-lock.json`: **0 critical** (8 high remaining in transitive Expo CLI / `tar` / `zod` packages; requires breaking `expo@58` upgrade).
+- **CSS Modularization (12 components refactored, `frontend` build passed):**
+  - `ProfilePage.tsx` → `ProfilePage.css`, `ArchivedPetsSection.tsx` → `ArchivedPetsSection.css`
+  - 10 top inline-style components logged in [CSS_MODULARIZATION_LOG.md](file:///c:/Users/subhy/petsos-fullstack/CSS_MODULARIZATION_LOG.md).
+- **Backend E2E Config:** `backend/test/jest-e2e.json` (ESM transform for `@nestjs/jwt` and `@nestjs/passport`) and `backend/test/app.e2e-spec.ts` (`beforeAll(..., 30000)` + `afterAll(() => app.close())`).
+- **Verification:** `backend` `13/13` unit suites (`75/75` tests) + `nest build` passed; `frontend` `npm run build` passed; `mobile` `npx tsc --noEmit` passed.
+
+## Next Session Checklist / Open Questions
+1. **Commit & push** the local changes listed above and confirm GitHub Actions runs green with zero Node 20 warnings.
+2. **Test Gemini chat live** on `https://petsos-837846168269.europe-west1.run.app/` (tone, context, and non-English replies).
+3. **Continue CSS modularization** on remaining components if desired (see [CSS_MODULARIZATION_LOG.md](file:///c:/Users/subhy/petsos-fullstack/CSS_MODULARIZATION_LOG.md)).
+4. **Database backups:** Verify automated backups are enabled in the MongoDB Atlas dashboard (not configured in repo).

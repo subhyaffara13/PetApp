@@ -4,6 +4,7 @@ import { Send, Sparkles, CheckCircle2, ShieldCheck, Clock, Stethoscope } from 'l
 import type { ClaimableClinic } from '../schemas';
 import { API_URL } from '../../../config/api';
 import { sanitizeMediaUrl } from '../../../utils/urlSanitizer';
+import './ClinicCommunityTab.css';
 
 interface ClinicCommunityTabProps {
   clinic: ClaimableClinic;
@@ -115,21 +116,21 @@ export const ClinicCommunityTab: React.FC<ClinicCommunityTabProps> = ({ clinic }
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', maxWidth: 900, margin: '0 auto' }}>
+    <div className="clinic-community">
       {/* Header Banner */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1.25rem 1.5rem', background: 'linear-gradient(135deg, rgba(2,132,199,0.15), rgba(15,23,42,0.6))', border: '1px solid rgba(56,189,248,0.25)', borderRadius: 14 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-          <div style={{ width: 48, height: 48, borderRadius: 12, background: 'rgba(56,189,248,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#38bdf8' }}>
+      <div className="clinic-community__banner">
+        <div className="clinic-community__banner-left">
+          <div className="clinic-community__icon-box">
             <Stethoscope size={26} />
           </div>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-              <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc' }}>{clinic.name}</h2>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', background: '#0284c7', color: '#fff', padding: '2px 8px', borderRadius: 12, fontSize: '0.7rem', fontWeight: 800 }}>
+            <div className="clinic-community__title-row">
+              <h2 className="clinic-community__title">{clinic.name}</h2>
+              <span className="clinic-community__verified-badge">
                 <ShieldCheck size={11} /> 🏥 VERIFIED VET
               </span>
             </div>
-            <p style={{ margin: '0.2rem 0 0', fontSize: '0.78rem', color: '#94a3b8' }}>
+            <p className="clinic-community__subtitle">
               Post official health advisories, emergency alerts & 24h stories directly to local pet owners
             </p>
           </div>
@@ -137,27 +138,27 @@ export const ClinicCommunityTab: React.FC<ClinicCommunityTabProps> = ({ clinic }
       </div>
 
       {statusMessage && (
-        <div style={{ padding: '0.75rem 1rem', background: 'rgba(16,185,129,0.15)', border: '1px solid rgba(16,185,129,0.3)', borderRadius: 10, color: '#10b981', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', fontWeight: 700 }}>
+        <div className="clinic-community__status-banner">
           <CheckCircle2 size={16} /> {statusMessage}
         </div>
       )}
 
       {/* Creation Grid: Post + 24h Story */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '1.25rem' }}>
+      <div className="clinic-community__grid">
         {/* Publish Official Feed Post */}
-        <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, padding: '1.25rem', display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.85rem' }}>
+        <div className="clinic-community__card">
+          <div className="clinic-community__card-header">
             <Sparkles size={18} color="#38bdf8" />
-            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#f8fafc' }}>Publish Official Vet Advisory</h3>
+            <h3 className="clinic-community__card-title">Publish Official Vet Advisory</h3>
           </div>
 
-          <form onSubmit={handleCreatePost} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', flex: 1 }}>
+          <form onSubmit={handleCreatePost} className="clinic-community__form">
             <div>
-              <label style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Category</label>
+              <label className="clinic-community__label">Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as any)}
-                style={{ width: '100%', background: '#0f172a', border: '1px solid rgba(255,255,255,0.12)', color: '#fff', borderRadius: 8, padding: '0.5rem', fontSize: '0.82rem' }}
+                className="clinic-community__select"
               >
                 <option value="health_tip">💡 Veterinary Health & Diet Tip</option>
                 <option value="vet_update">🚨 Clinic Announcement / Emergency Intake</option>
@@ -166,24 +167,24 @@ export const ClinicCommunityTab: React.FC<ClinicCommunityTabProps> = ({ clinic }
             </div>
 
             <div>
-              <label style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Advisory Message & Instructions</label>
+              <label className="clinic-community__label">Advisory Message & Instructions</label>
               <textarea
                 rows={3}
                 value={caption}
                 onChange={(e) => setCaption(e.target.value)}
                 placeholder="e.g. Extreme heat advisory: ensure your dogs do not walk on hot pavement between 12:00-16:00..."
                 required
-                style={{ width: '100%', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', color: '#fff', borderRadius: 8, padding: '0.6rem', fontSize: '0.84rem' }}
+                className="clinic-community__textarea"
               />
             </div>
 
             <div>
-              <label style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Attach Clinical Photo (Optional)</label>
-              <input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, 'post')} style={{ width: '100%', fontSize: '0.8rem', color: '#94a3b8' }} />
+              <label className="clinic-community__label">Attach Clinical Photo (Optional)</label>
+              <input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, 'post')} className="clinic-community__file-input" />
               {mediaUrl && (
-                <div style={{ position: 'relative', marginTop: 6, display: 'inline-block' }}>
-                  <img src={mediaUrl} alt="preview" style={{ height: 70, borderRadius: 8, objectFit: 'cover' }} />
-                  <button type="button" onClick={() => setMediaUrl('')} style={{ position: 'absolute', top: 2, right: 2, background: 'rgba(0,0,0,0.7)', border: 'none', color: '#fff', borderRadius: '50%', width: 18, height: 18, cursor: 'pointer' }}>✕</button>
+                <div className="clinic-community__preview-wrap">
+                  <img src={mediaUrl} alt="preview" className="clinic-community__preview-img" />
+                  <button type="button" onClick={() => setMediaUrl('')} className="clinic-community__remove-btn">✕</button>
                 </div>
               )}
             </div>
@@ -191,7 +192,7 @@ export const ClinicCommunityTab: React.FC<ClinicCommunityTabProps> = ({ clinic }
             <button
               type="submit"
               disabled={isPosting || isUploading || !caption.trim()}
-              style={{ marginTop: 'auto', padding: '0.65rem', background: '#0284c7', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}
+              className="clinic-community__submit-btn"
             >
               <Send size={14} /> {isPosting ? 'Publishing...' : 'Publish Official Advisory'}
             </button>
@@ -199,43 +200,43 @@ export const ClinicCommunityTab: React.FC<ClinicCommunityTabProps> = ({ clinic }
         </div>
 
         {/* Publish 24-Hour Clinic Story */}
-        <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, padding: '1.25rem', display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.85rem' }}>
+        <div className="clinic-community__card">
+          <div className="clinic-community__card-header">
             <Clock size={18} color="#10b981" />
-            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#f8fafc' }}>Publish 24h Clinic Story</h3>
+            <h3 className="clinic-community__card-title">Publish 24h Clinic Story</h3>
           </div>
 
-          <form onSubmit={handleCreateStory} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', flex: 1 }}>
+          <form onSubmit={handleCreateStory} className="clinic-community__form">
             <div>
-              <label style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Story Photo / Media (Required)</label>
-              <input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, 'story')} style={{ width: '100%', fontSize: '0.8rem', color: '#94a3b8' }} />
+              <label className="clinic-community__label">Story Photo / Media (Required)</label>
+              <input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, 'story')} className="clinic-community__file-input" />
               {storyMediaUrl && (
-                <div style={{ position: 'relative', marginTop: 6, display: 'inline-block' }}>
-                  <img src={sanitizeMediaUrl(storyMediaUrl)} alt="story preview" style={{ height: 90, borderRadius: 8, objectFit: 'cover' }} />
-                  <button type="button" onClick={() => setStoryMediaUrl('')} style={{ position: 'absolute', top: 2, right: 2, background: 'rgba(0,0,0,0.7)', border: 'none', color: '#fff', borderRadius: '50%', width: 18, height: 18, cursor: 'pointer' }}>✕</button>
+                <div className="clinic-community__preview-wrap">
+                  <img src={sanitizeMediaUrl(storyMediaUrl)} alt="story preview" className="clinic-community__preview-img clinic-community__preview-img--story" />
+                  <button type="button" onClick={() => setStoryMediaUrl('')} className="clinic-community__remove-btn">✕</button>
                 </div>
               )}
             </div>
 
             <div>
-              <label style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Story Caption (Optional)</label>
+              <label className="clinic-community__label">Story Caption (Optional)</label>
               <input
                 type="text"
                 value={storyCaption}
                 onChange={(e) => setStoryCaption(e.target.value)}
                 placeholder="e.g. 🐶 Max recovered safely after surgery today!"
-                style={{ width: '100%', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', color: '#fff', borderRadius: 8, padding: '0.55rem', fontSize: '0.84rem' }}
+                className="clinic-community__input"
               />
             </div>
 
-            <p style={{ margin: '0.2rem 0', fontSize: '0.72rem', color: '#64748b' }}>
+            <p className="clinic-community__story-hint">
               ⏱️ Stories appear at the top of the community feed with your 🏥 Verified Vet badge and automatically expire after 24 hours.
             </p>
 
             <button
               type="submit"
               disabled={isPosting || isUploading || !storyMediaUrl}
-              style={{ marginTop: 'auto', padding: '0.65rem', background: '#10b981', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}
+              className="clinic-community__submit-btn clinic-community__submit-btn--story"
             >
               <Clock size={14} /> {isPosting ? 'Publishing...' : 'Publish 24h Story'}
             </button>

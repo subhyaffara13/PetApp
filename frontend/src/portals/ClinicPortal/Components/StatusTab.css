@@ -1,0 +1,69 @@
+.tab-settings.status-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.capacity-card.status-tab__override-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.5rem;
+}
+
+.status-tab__override-header {
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.status-tab__override-title {
+  margin: 0;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-tab__override-desc {
+  margin: 0.35rem 0 0;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.status-tab__override-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+
+.toggle-btn.status-tab__override-btn {
+  padding: 0.85rem 1rem;
+}
+
+.toggle-btn.status-tab__override-btn--open {
+  --btn-color: #10b981;
+  --btn-glow: rgba(16, 185, 129, 0.25);
+}
+
+.toggle-btn.status-tab__override-btn--schedule {
+  --btn-color: #3b82f6;
+  --btn-glow: rgba(59, 130, 246, 0.25);
+}
+
+.toggle-btn.status-tab__override-btn--closed {
+  --btn-color: #ef4444;
+  --btn-glow: rgba(239, 68, 68, 0.25);
+}
+
+.status-tab__override-text {
+  text-align: left;
+}
+
+.status-tab__override-label {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.status-tab__override-sub {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}

@@ -6,6 +6,7 @@ import { SPECIES_OPTIONS, getBreedsForSpecies } from '../../../data/petBreeds';
 import { API_URL } from '../../../config/api';
 import type { PetProfile } from '../../../schemas';
 import { sanitizeMediaUrl } from '../../../utils/urlSanitizer';
+import './NewPostModal.css';
 
 const PRESET_SAMPLE_PHOTOS = [
   'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&auto=format&fit=crop&q=80',
@@ -144,15 +145,15 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
   return (
     <div className="post-studio-takeover animate-fade-in" id="new-post-studio">
       <div className="post-studio-header">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+        <div className="new-post__header-left">
           <button type="button" className="btn btn-ghost btn-icon btn-sm" onClick={onClose} title="Close">
             <X size={18} />
           </button>
           <div>
-            <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800 }}>
+            <h3 className="new-post__title">
               {postMode === 'story' ? '⚡ Create 24h Story' : '✍️ Create Community Post'}
             </h3>
-            <span style={{ fontSize: '0.72rem', color: 'var(--color-text-muted)' }}>
+            <span className="new-post__subtitle">
               {postMode === 'story' ? 'Visible to neighbors for 24 hours' : 'Shares with your local neighborhood community'}
             </span>
           </div>
@@ -163,7 +164,7 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
 
       <div className="post-studio-body">
         <form onSubmit={onSubmit} className="new-post-form">
-          <div className="post-mode-toggle" style={{ marginBottom: '1.25rem' }}>
+          <div className="post-mode-toggle new-post__mode-toggle">
             <button type="button" className={`mode-btn ${postMode === 'feed' ? 'mode-btn--active' : ''}`} onClick={() => setPostMode('feed')}>
               📰 Feed Post
             </button>
@@ -174,22 +175,21 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
 
           {/* ── Pet Selection: Multi-Pet Dropdown / Chips ── */}
           {userPets.length > 0 && !isCustomPetMode ? (
-            <div className="form-group" style={{ background: 'rgba(56,189,248,0.06)', border: '1px solid rgba(56,189,248,0.2)', padding: '0.85rem', borderRadius: 12 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <label style={{ color: '#38bdf8', fontWeight: 700, fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.35rem', margin: 0 }}>
+            <div className="form-group new-post__pet-box">
+              <div className="new-post__pet-box-header">
+                <label className="new-post__pet-box-label">
                   <Sparkles size={14} /> Select Pets in this Post
                 </label>
                 <button
                   type="button"
-                  className="btn btn-ghost btn-xs"
+                  className="btn btn-ghost btn-xs new-post__other-animal-btn"
                   onClick={() => setIsCustomPetMode(true)}
-                  style={{ color: 'var(--color-text-muted)', fontSize: '0.75rem' }}
                 >
                   + Other Animal
                 </button>
               </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <div className="new-post__pet-chips">
                 {userPets.map((p) => {
                   const id = p._id || p.name;
                   const isSelected = selectedPetIds.includes(id);
@@ -198,24 +198,11 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
                       key={id}
                       type="button"
                       onClick={() => togglePetSelection(p)}
-                      style={{
-                        padding: '0.45rem 0.8rem',
-                        borderRadius: 20,
-                        border: isSelected ? '1.5px solid #38bdf8' : '1px solid rgba(255,255,255,0.12)',
-                        background: isSelected ? 'rgba(56,189,248,0.2)' : 'rgba(255,255,255,0.04)',
-                        color: isSelected ? '#38bdf8' : 'var(--color-text-secondary)',
-                        fontSize: '0.82rem',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.4rem',
-                        transition: 'all 0.15s ease',
-                      }}
+                      className={`new-post__pet-chip ${isSelected ? 'new-post__pet-chip--selected' : ''}`}
                     >
                       {isSelected && <Check size={13} />}
                       <span>🐾 {p.name}</span>
-                      <small style={{ opacity: 0.7, fontSize: '0.72rem' }}>({p.breed})</small>
+                      <small className="new-post__pet-breed">({p.breed})</small>
                     </button>
                   );
                 })}
@@ -225,39 +212,25 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
             <>
               {/* Species and Breed picker for custom pet */}
               <div className="form-group">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div className="new-post__species-header">
                   <label>1. Kind of Animal (Species)</label>
                   {userPets.length > 0 && (
                     <button
                       type="button"
-                      className="btn btn-ghost btn-xs"
+                      className="btn btn-ghost btn-xs new-post__select-pets-btn"
                       onClick={() => setIsCustomPetMode(false)}
-                      style={{ color: '#38bdf8', fontSize: '0.75rem' }}
                     >
                       Select my pets instead
                     </button>
                   )}
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.4rem', marginTop: '0.25rem' }}>
+                <div className="new-post__species-grid">
                   {SPECIES_OPTIONS.map((sp) => (
                     <button
                       key={sp.value}
                       type="button"
                       onClick={() => handleSpeciesChange(sp.value)}
-                      style={{
-                        padding: '0.45rem 0.3rem',
-                        borderRadius: 8,
-                        border: selectedSpecies === sp.value ? '2px solid #38bdf8' : '1px solid rgba(255,255,255,0.12)',
-                        background: selectedSpecies === sp.value ? 'rgba(56,189,248,0.18)' : 'rgba(255,255,255,0.03)',
-                        color: selectedSpecies === sp.value ? '#38bdf8' : '#cbd5e1',
-                        fontSize: '0.78rem',
-                        fontWeight: 700,
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '0.25rem',
-                      }}
+                      className={`new-post__species-btn ${selectedSpecies === sp.value ? 'new-post__species-btn--selected' : ''}`}
                     >
                       <span>{sp.emoji}</span> {sp.label}
                     </button>
@@ -268,10 +241,9 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
               <div className="form-group">
                 <label>2. Breed / Variant</label>
                 <select
-                  className="input"
+                  className="input new-post__breed-select"
                   value={isCustomBreed ? '__custom__' : selectedPetBreed}
                   onChange={(e) => handleBreedSelect(e.target.value)}
-                  style={{ marginTop: '0.25rem' }}
                 >
                   {currentBreeds.map((b) => (
                     <option key={b} value={b}>{b}</option>
@@ -282,8 +254,7 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
                 {isCustomBreed && (
                   <input
                     type="text"
-                    className="input"
-                    style={{ marginTop: '0.4rem' }}
+                    className="input new-post__custom-breed-input"
                     placeholder="Type custom breed name..."
                     value={selectedPetBreed}
                     onChange={(e) => setSelectedPetBreed(e.target.value)}
@@ -308,8 +279,8 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
 
           {/* ── Mention Other Pets (External / Neighbors' Animals) ── */}
           <div className="form-group">
-            <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-              <AtSign size={13} style={{ color: 'var(--color-accent-coral)' }} /> Mention Other Pets in Post (Optional)
+            <label className="new-post__mention-label">
+              <AtSign size={13} className="new-post__mention-icon" /> Mention Other Pets in Post (Optional)
             </label>
             <input
               type="text"
@@ -339,12 +310,12 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
               ref={inputRef}
               type="file"
               accept="image/*,video/mp4,video/webm,video/quicktime"
-              style={{ display: 'none' }}
+              className="new-post__hidden-input"
               onChange={handleFileChange}
             />
 
             {image?.previewUrl || newPostImage ? (
-              <div style={{ position: 'relative', marginBottom: '0.5rem', borderRadius: 10, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.1)' }}>
+              <div className="new-post__media-preview">
                 {isVideoUrl ? (
                   <video
                     src={sanitizeMediaUrl(image?.previewUrl || newPostImage)}
@@ -352,98 +323,56 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
                     autoPlay
                     muted
                     playsInline
-                    style={{ width: '100%', maxHeight: 240, background: '#000', objectFit: 'contain' }}
+                    className="new-post__media-video"
                   />
                 ) : (
                   <img
                     src={sanitizeMediaUrl(image?.previewUrl || newPostImage)}
                     alt="Preview"
-                    style={{ width: '100%', maxHeight: 220, objectFit: 'cover' }}
+                    className="new-post__media-img"
                   />
                 )}
                 {isUploading && (
-                  <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.65)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-                    <Loader2 size={32} className="spin" style={{ color: '#38bdf8' }} />
-                    <span style={{ color: '#f1f5f9', fontSize: '0.8rem', fontWeight: 600 }}>Uploading media...</span>
+                  <div className="new-post__upload-overlay">
+                    <Loader2 size={32} className="spin new-post__upload-spinner" />
+                    <span className="new-post__upload-text">Uploading media...</span>
                   </div>
                 )}
                 {!isUploading && (
                   <button
                     type="button"
                     onClick={() => { clearImage(); setNewPostImage(''); }}
-                    style={{
-                      position: 'absolute',
-                      top: 8,
-                      right: 8,
-                      background: 'rgba(0,0,0,0.75)',
-                      border: 'none',
-                      color: '#fff',
-                      borderRadius: '50%',
-                      width: 28,
-                      height: 28,
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
+                    className="new-post__remove-media-btn"
                   >
                     <X size={15} />
                   </button>
                 )}
               </div>
             ) : (
-              <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
+              <div className="new-post__upload-actions">
                 <button
                   type="button"
                   onClick={openPicker}
-                  style={{
-                    flex: 1,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '0.5rem',
-                    background: 'rgba(255,255,255,0.05)',
-                    border: '1px dashed rgba(255,255,255,0.2)',
-                    color: 'var(--color-primary, #38bdf8)',
-                    borderRadius: 8,
-                    padding: '0.65rem 1rem',
-                    cursor: 'pointer',
-                    fontSize: '0.85rem',
-                    fontWeight: 600,
-                  }}
+                  className="new-post__upload-btn"
                 >
                   <ImagePlus size={16} /> 📷 Upload Photo
                 </button>
                 <button
                   type="button"
                   onClick={openPicker}
-                  style={{
-                    flex: 1,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '0.5rem',
-                    background: 'rgba(249,115,22,0.08)',
-                    border: '1px dashed rgba(249,115,22,0.3)',
-                    color: '#f97316',
-                    borderRadius: 8,
-                    padding: '0.65rem 1rem',
-                    cursor: 'pointer',
-                    fontSize: '0.85rem',
-                    fontWeight: 600,
-                  }}
+                  className="new-post__upload-btn new-post__upload-btn--video"
                 >
                   <Video size={16} /> 🎬 Upload Video
                 </button>
               </div>
             )}
 
-            {uploadError && <p style={{ color: '#ef4444', fontSize: '0.75rem', margin: '0 0 0.4rem' }}>{uploadError}</p>}
+            {uploadError && <p className="new-post__upload-error">{uploadError}</p>}
 
             {/* Preset sample photos */}
             {!image?.previewUrl && !newPostImage && (
               <>
-                <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', margin: '0 0 0.4rem' }}>or choose a sample photo:</p>
+                <p className="new-post__sample-hint">or choose a sample photo:</p>
                 <div className="sample-photo-picker">
                   {PRESET_SAMPLE_PHOTOS.map((photo, i) => (
                     <img
@@ -492,7 +421,7 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
             </div>
           )}
 
-          <div className="modal-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', marginTop: '1rem' }}>
+          <div className="modal-actions new-post__modal-actions">
             <button type="button" className="btn btn-secondary" onClick={onClose}>Cancel</button>
             <button type="submit" className="btn btn-primary" disabled={isSubmitting || isUploading}>
               {isUploading ? 'Uploading media...' : isSubmitting ? 'Publishing...' : postMode === 'story' ? 'Share Story' : 'Publish Post'}

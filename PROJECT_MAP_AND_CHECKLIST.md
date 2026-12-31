@@ -14,7 +14,9 @@ th moo# PetSOS Fullstack — Complete Project Map & Checklist
 | `.github/workflows/` | GitHub Actions CI/CD | `ci.yml`, `deploy-gcp.yml` | Automated checks & GCP deployment |
 | `deploy/` | Docker / Nginx / GCP Cloud Build | `docker-compose.yml`, `deploy/cloudbuild.yaml`, `deploy/nginx.conf`, `deploy/setup-gcp.ps1` | `deploy/GCP_GITHUB_DEPLOYMENT_GUIDE.md` |
 
-> **Single-Domain Status:** `frontend/src/App.tsx` serves `/clinic/*`, `/groomer/*`, and `/admin/*` under one domain. Standalone duplicates are in `archive/`, and Store/Marketplace UI is disabled for v1 and moved to `version2-modules/`.
+> **Single-Domain Status:** `frontend/src/App.tsx` serves `/clinic/*`, `/groomer/*`, and `/admin/*` under one domain. Standalone duplicates are in `archive/`, and Store/Marketplace UI + backend (`marketplace`, `delivery-management`) are disabled for v1 and moved to `version2-modules/`.
+> **Live Production URL:** `https://petsos-837846168269.europe-west1.run.app/` (last checked: `200 OK`)
+> **CSS Log:** [CSS_MODULARIZATION_LOG.md](file:///c:/Users/subhy/petsos-fullstack/CSS_MODULARIZATION_LOG.md)
 
 ---
 

@@ -1,0 +1,103 @@
+.claim-verify__header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.claim-verify__empty-cell {
+  text-align: center;
+  padding: 2rem;
+  color: var(--admin-text-muted);
+}
+
+.claim-verify__id-cell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+}
+
+.claim-verify__type-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: flex-start;
+}
+
+.badge-status.claim-verify__type-badge--clinic {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+}
+
+.badge-status.claim-verify__type-badge--store {
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+}
+
+.badge-status.claim-verify__type-badge--shelter {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+}
+
+.badge-status.claim-verify__type-badge--sitter {
+  background: rgba(168, 85, 247, 0.12);
+  color: #a855f7;
+}
+
+.claim-verify__practice-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.claim-verify__practice-badge--local {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.claim-verify__practice-badge--mobile {
+  background: rgba(236, 72, 153, 0.15);
+  color: #f472b6;
+  border: 1px solid rgba(236, 72, 153, 0.3);
+}
+
+.claim-verify__address {
+  font-size: 0.72rem;
+  color: var(--admin-text-muted);
+}
+
+.claim-verify__license {
+  font-size: 0.72rem;
+  color: var(--admin-primary);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.claim-verify__submitted-cell {
+  color: var(--admin-text-muted);
+  font-size: 0.78rem;
+}
+
+.claim-verify__actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.btn-admin-action.claim-verify__approve-btn {
+  background: var(--admin-success);
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.btn-admin-action.claim-verify__reject-btn {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.claim-verify__action-icon {
+  margin-right: 3px;
+}
+
+.claim-verify__verified-text {
+  font-size: 0.75rem;
+  color: var(--admin-text-muted);
+}

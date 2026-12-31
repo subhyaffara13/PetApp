@@ -1,4 +1,5 @@
 import type { CapacityStatus, StatusOption } from '../schemas';
+import './StatusTab.css';
 
 interface StatusTabProps {
   status: CapacityStatus;
@@ -26,7 +27,7 @@ export const StatusTab = ({
   updatePortalOverride,
 }: StatusTabProps) => {
   return (
-    <div className="tab-settings" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div className="tab-settings status-tab">
       {/* 1. CAPACITY & TRIAGE STATUS CARD */}
       <div className="capacity-card">
         <div
@@ -69,78 +70,56 @@ export const StatusTab = ({
 
       {/* 2. PORTAL OPERATING STATUS & OPEN NOW FLAG DECLARATION */}
       {updatePortalOverride && (
-        <div
-          className="capacity-card"
-          style={{
-            background: 'rgba(255, 255, 255, 0.03)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            padding: '1.5rem',
-          }}
-        >
-          <div style={{ textAlign: 'left', marginBottom: '1rem' }}>
-            <h3 style={{ margin: 0, fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="capacity-card status-tab__override-card">
+          <div className="status-tab__override-header">
+            <h3 className="status-tab__override-title">
               <span>🚨</span> Live Directory "Open Now" Flag Declaration
             </h3>
-            <p style={{ margin: '0.35rem 0 0', color: '#94a3b8', fontSize: '0.85rem' }}>
+            <p className="status-tab__override-desc">
               Control whether the public map displays your clinic as <strong>🟢 Open Now</strong>.
               You can declare your clinic open immediately (e.g. for emergencies or extended hours) or follow standard working hours ({openingHours || 'Standard Hours'}).
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.75rem' }}>
+          <div className="status-tab__override-grid">
             <button
               type="button"
-              className={`toggle-btn ${portalOverride === 'open' ? 'toggle-btn--active' : ''}`}
-              style={{
-                '--btn-color': '#10b981',
-                '--btn-glow': 'rgba(16, 185, 129, 0.25)',
-                padding: '0.85rem 1rem',
-              } as any}
+              className={`toggle-btn status-tab__override-btn status-tab__override-btn--open ${portalOverride === 'open' ? 'toggle-btn--active' : ''}`}
               onClick={() => updatePortalOverride('open')}
               disabled={isUpdating || portalOverride === 'open'}
             >
               <span className="toggle-btn__emoji">🟢</span>
-              <div style={{ textAlign: 'left' }}>
-                <strong style={{ display: 'block', fontSize: '0.85rem' }}>Declared Open</strong>
-                <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Force Open Now</span>
+              <div className="status-tab__override-text">
+                <strong className="status-tab__override-label">Declared Open</strong>
+                <span className="status-tab__override-sub">Force Open Now</span>
               </div>
               {portalOverride === 'open' && <span className="toggle-btn__check">✓</span>}
             </button>
 
             <button
               type="button"
-              className={`toggle-btn ${portalOverride === 'schedule' ? 'toggle-btn--active' : ''}`}
-              style={{
-                '--btn-color': '#3b82f6',
-                '--btn-glow': 'rgba(59, 130, 246, 0.25)',
-                padding: '0.85rem 1rem',
-              } as any}
+              className={`toggle-btn status-tab__override-btn status-tab__override-btn--schedule ${portalOverride === 'schedule' ? 'toggle-btn--active' : ''}`}
               onClick={() => updatePortalOverride('schedule')}
               disabled={isUpdating || portalOverride === 'schedule'}
             >
               <span className="toggle-btn__emoji">🕒</span>
-              <div style={{ textAlign: 'left' }}>
-                <strong style={{ display: 'block', fontSize: '0.85rem' }}>Follow Schedule</strong>
-                <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Standard Hours</span>
+              <div className="status-tab__override-text">
+                <strong className="status-tab__override-label">Follow Schedule</strong>
+                <span className="status-tab__override-sub">Standard Hours</span>
               </div>
               {portalOverride === 'schedule' && <span className="toggle-btn__check">✓</span>}
             </button>
 
             <button
               type="button"
-              className={`toggle-btn ${portalOverride === 'closed' ? 'toggle-btn--active' : ''}`}
-              style={{
-                '--btn-color': '#ef4444',
-                '--btn-glow': 'rgba(239, 68, 68, 0.25)',
-                padding: '0.85rem 1rem',
-              } as any}
+              className={`toggle-btn status-tab__override-btn status-tab__override-btn--closed ${portalOverride === 'closed' ? 'toggle-btn--active' : ''}`}
               onClick={() => updatePortalOverride('closed')}
               disabled={isUpdating || portalOverride === 'closed'}
             >
               <span className="toggle-btn__emoji">🔴</span>
-              <div style={{ textAlign: 'left' }}>
-                <strong style={{ display: 'block', fontSize: '0.85rem' }}>Declared Closed</strong>
-                <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Force Closed</span>
+              <div className="status-tab__override-text">
+                <strong className="status-tab__override-label">Declared Closed</strong>
+                <span className="status-tab__override-sub">Force Closed</span>
               </div>
               {portalOverride === 'closed' && <span className="toggle-btn__check">✓</span>}
             </button>

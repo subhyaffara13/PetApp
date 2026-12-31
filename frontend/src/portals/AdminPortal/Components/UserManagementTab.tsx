@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Users, UserPlus, ShieldAlert, Archive, CheckCircle } from 'lucide-react';
+import './UserManagementTab.css';
 
 export interface UserAccount {
   id: string;
@@ -39,16 +40,15 @@ export const UserManagementTab: React.FC<UserManagementTabProps> = ({
   return (
     <div className="data-table-card animate-fade-in">
       <div className="table-header">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="user-mgmt__header-title">
           <Users size={18} color="var(--admin-primary)" />
           <h3>Atlas Control: User & Merchant Accounts Directory</h3>
         </div>
         <button
-          className="btn-admin-action"
-          style={{ background: 'var(--admin-primary)', color: '#0f172a', fontWeight: 700 }}
+          className="btn-admin-action user-mgmt__primary-btn"
           onClick={() => setShowAddModal(true)}
         >
-          <UserPlus size={13} style={{ marginRight: 4 }} /> Create Account
+          <UserPlus size={13} className="user-mgmt__btn-icon" /> Create Account
         </button>
       </div>
 
@@ -66,15 +66,15 @@ export const UserManagementTab: React.FC<UserManagementTabProps> = ({
         <tbody>
           {users.map((u) => (
             <tr key={u.id}>
-              <td style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.78rem', color: 'var(--admin-text-muted)' }}>
+              <td className="user-mgmt__id-cell">
                 {u.id}
               </td>
               <td>
                 <strong>{u.name}</strong>
-                <div style={{ fontSize: '0.72rem', color: 'var(--admin-text-muted)' }}>{u.email}</div>
+                <div className="user-mgmt__email">{u.email}</div>
               </td>
               <td>
-                <span className="badge-status" style={{ background: 'rgba(255,255,255,0.06)', color: 'var(--admin-text)' }}>
+                <span className="badge-status user-mgmt__role-badge">
                   {u.role.replace('_', ' ').toUpperCase()}
                 </span>
               </td>
@@ -85,18 +85,18 @@ export const UserManagementTab: React.FC<UserManagementTabProps> = ({
               </td>
               <td>{u.createdAt}</td>
               <td>
-                <div style={{ display: 'flex', gap: '0.35rem' }}>
+                <div className="user-mgmt__actions">
                   {u.status === 'active' ? (
                     <button className="btn-admin-action" onClick={() => onUserAction(u.id, 'block')}>
-                      <ShieldAlert size={12} style={{ marginRight: 3 }} /> Block
+                      <ShieldAlert size={12} className="user-mgmt__action-icon" /> Block
                     </button>
                   ) : (
                     <button className="btn-admin-action" onClick={() => onUserAction(u.id, 'unblock')}>
-                      <CheckCircle size={12} style={{ marginRight: 3 }} /> Unblock
+                      <CheckCircle size={12} className="user-mgmt__action-icon" /> Unblock
                     </button>
                   )}
                   <button className="btn-admin-action" onClick={() => onUserAction(u.id, 'archive')}>
-                    <Archive size={12} style={{ marginRight: 3 }} /> Archive
+                    <Archive size={12} className="user-mgmt__action-icon" /> Archive
                   </button>
                 </div>
               </td>
@@ -106,45 +106,45 @@ export const UserManagementTab: React.FC<UserManagementTabProps> = ({
       </table>
 
       {showAddModal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100 }}>
-          <div style={{ background: 'var(--admin-surface)', border: '1px solid var(--admin-card-border)', padding: '1.5rem', borderRadius: 12, width: 380 }}>
-            <h3 style={{ margin: '0 0 1rem' }}>Create Account in Atlas DB</h3>
+        <div className="user-mgmt__modal-overlay">
+          <div className="user-mgmt__modal-card">
+            <h3 className="user-mgmt__modal-title">Create Account in Atlas DB</h3>
             <form onSubmit={handleSubmit}>
-              <div style={{ marginBottom: '0.85rem' }}>
-                <label style={{ display: 'block', fontSize: '0.75rem', marginBottom: 4 }}>Full Name</label>
+              <div className="user-mgmt__field">
+                <label className="user-mgmt__label">Full Name</label>
                 <input
                   type="text"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  style={{ width: '100%', padding: '0.5rem', background: '#0f172a', border: '1px solid #334155', color: '#fff', borderRadius: 6 }}
+                  className="user-mgmt__input"
                   required
                 />
               </div>
-              <div style={{ marginBottom: '0.85rem' }}>
-                <label style={{ display: 'block', fontSize: '0.75rem', marginBottom: 4 }}>Email Address</label>
+              <div className="user-mgmt__field">
+                <label className="user-mgmt__label">Email Address</label>
                 <input
                   type="email"
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
-                  style={{ width: '100%', padding: '0.5rem', background: '#0f172a', border: '1px solid #334155', color: '#fff', borderRadius: 6 }}
+                  className="user-mgmt__input"
                   required
                 />
               </div>
-              <div style={{ marginBottom: '1.25rem' }}>
-                <label style={{ display: 'block', fontSize: '0.75rem', marginBottom: 4 }}>Account Role</label>
+              <div className="user-mgmt__field user-mgmt__field--last">
+                <label className="user-mgmt__label">Account Role</label>
                 <select
                   value={newRole}
                   onChange={(e) => setNewRole(e.target.value as any)}
-                  style={{ width: '100%', padding: '0.5rem', background: '#0f172a', border: '1px solid #334155', color: '#fff', borderRadius: 6 }}
+                  className="user-mgmt__input"
                 >
                   <option value="customer">🐾 Pet Parent (Customer)</option>
                   <option value="clinic_admin">🏥 Clinic / Vet Admin (EMR)</option>
                   <option value="store_merchant">🏪 Store Merchant</option>
                 </select>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
+              <div className="user-mgmt__modal-actions">
                 <button type="button" className="btn-admin-action" onClick={() => setShowAddModal(false)}>Cancel</button>
-                <button type="submit" className="btn-admin-action" style={{ background: 'var(--admin-primary)', color: '#0f172a', fontWeight: 700 }}>Save to Database</button>
+                <button type="submit" className="btn-admin-action user-mgmt__primary-btn">Save to Database</button>
               </div>
             </form>
           </div>
