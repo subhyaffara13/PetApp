@@ -14,7 +14,6 @@ import { ProfilePageHeader } from './Components/ProfilePageHeader';
 import { CoParentBanner } from './Components/CoParentBanner';
 import { SavedReceiptsListModal } from './Components/SavedReceiptsListModal';
 import { ArchivedPetsSection } from './Components/ArchivedPetsSection';
-import { PastPurchasesSection } from './Components/PastPurchasesSection';
 import { useAuth } from '../../context/AuthContext';
 import { useTranslation } from '../../context/LanguageContext';
 import type { PetProfile, CoParentRequest, Receipt } from '../../schemas';
@@ -26,7 +25,7 @@ export const ProfilePage = () => {
   const { t } = useTranslation();
   const [pets, setPets] = useState<PetProfile[]>([]);
   const [archivedPets, setArchivedPets] = useState<PetProfile[]>([]);
-  const [activeTab, setActiveTab] = useState<'pets' | 'purchases' | 'archived'>('pets');
+  const [activeTab, setActiveTab] = useState<'pets' | 'archived'>('pets');
   const [isLoadingArchived, setIsLoadingArchived] = useState(false);
   const [coParentRequests, setCoParentRequests] = useState<CoParentRequest[]>([]);
   const [receipts, setReceipts] = useState<Receipt[]>([]);
@@ -245,28 +244,7 @@ export const ProfilePage = () => {
           >
             🐾 Active Pets ({pets.length})
           </button>
-          <button
-            type="button"
-            className={`profile-tab-pill ${activeTab === 'purchases' ? 'profile-tab-pill--active' : ''}`}
-            onClick={() => setActiveTab('purchases')}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              padding: '0.5rem 1.1rem',
-              borderRadius: '9999px',
-              border: activeTab === 'purchases' ? '1px solid var(--color-primary, #38bdf8)' : '1px solid var(--color-border)',
-              background: activeTab === 'purchases' ? 'rgba(56, 189, 248, 0.15)' : 'var(--color-bg-elevated)',
-              color: activeTab === 'purchases' ? 'var(--color-primary, #38bdf8)' : 'var(--color-text-secondary)',
-              fontWeight: 700,
-              fontSize: '0.85rem',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            📦 Past Purchases
-          </button>
+          {/* Past Purchases tab deferred to v2 (moved to version2-modules/) */}
           <button
             type="button"
             className={`profile-tab-pill ${activeTab === 'archived' ? 'profile-tab-pill--active' : ''}`}
@@ -303,8 +281,6 @@ export const ProfilePage = () => {
           onToggleArchive={handleToggleArchive}
           onRefresh={fetchPets}
         />
-      ) : activeTab === 'purchases' ? (
-        <PastPurchasesSection userId={user?.id} />
       ) : activeTab === 'archived' ? (
         <ArchivedPetsSection
           archivedPets={archivedPets}

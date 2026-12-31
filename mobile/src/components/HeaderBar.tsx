@@ -88,7 +88,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ onTriggerSos }) => {
               <Text style={styles.portalOptionIcon}>🐾</Text>
               <View style={{ flex: 1 }}>
                 <Text style={styles.portalOptionTitle}>Pet Parent (Customer App)</Text>
-                <Text style={styles.portalOptionDesc}>24/7 ER Vet triage, pet passport, marketplace & community</Text>
+                <Text style={styles.portalOptionDesc}>24/7 ER Vet triage, pet passport, care schedule & community</Text>
               </View>
               {portalMode === 'customer' && <Text style={styles.checkMark}>✓</Text>}
             </TouchableOpacity>
@@ -106,21 +106,6 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ onTriggerSos }) => {
                 <Text style={styles.portalOptionDesc}>Broadcast live GPS, manage urgent intakes & medical records</Text>
               </View>
               {portalMode === 'clinic' && <Text style={styles.checkMark}>✓</Text>}
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.portalOption, portalMode === 'store' && styles.portalOptionSelected]}
-              onPress={() => {
-                setPortalMode('store');
-                setShowPortalModal(false);
-              }}
-            >
-              <Text style={styles.portalOptionIcon}>🏪</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.portalOptionTitle}>Store Merchant Portal</Text>
-                <Text style={styles.portalOptionDesc}>Live order fulfillment, Wolt courier dispatch & catalog</Text>
-              </View>
-              {portalMode === 'store' && <Text style={styles.checkMark}>✓</Text>}
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.closeModalButton} onPress={() => setShowPortalModal(false)}>

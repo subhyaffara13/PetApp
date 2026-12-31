@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { Heart, ShieldCheck } from 'lucide-react';
 import { useToast } from '../../../../context/ToastContext';
+import { useAuth } from '../../../../context/AuthContext';
 import { API_URL } from '../../../../config/api';
 import { Modal, Button, Input } from '../../../../Components/UI';
+import { CheckoutModal } from '../../../../Components/CheckoutModal/CheckoutModal';
 import type { ShelterResult } from './ShelterDirectoryCard';
 
 interface ShelterDonationModalProps {
@@ -16,31 +18,46 @@ export const ShelterDonationModal: React.FC<ShelterDonationModalProps> = ({
   onClose,
 }) => {
   const { showToast } = useToast();
+  const { isAuthenticated, openAuthModal } = useAuth();
   const [donationAmount, setDonationAmount] = useState<number>(50);
   const [customDonation, setCustomDonation] = useState<string>('');
   const [isDonating, setIsDonating] = useState(false);
+  const [showStripeCheckout, setShowStripeCheckout] = useState(false);
 
   if (!shelter) return null;
 
-  const handleProcessDonation = async () => {
-    const finalAmount = customDonation ? parseFloat(customDonation) : donationAmount;
-    if (!finalAmount || finalAmount <= 0) {
-      showToast('Please enter a valid donation amount', 'error');
+  const finalAmount = customDonation ? parseFloat(customDonation) : donationAmount;
+
+  const handleOpenStripeDonation = () => {
+    if (!finalAmount || finalAmount < 1) {
+      showToast('Please enter a valid donation amount (minimum ₪1)', 'error');
       return;
     }
+    if (!isAuthenticated) {
+      showToast('Please sign in to complete your donation', 'info');
+      openAuthModal();
+      return;
+    }
+    setShowStripeCheckout(true);
+  };
 
+  const handleStripeSuccess = async (paymentIntentId: string) => {
+    setShowStripeCheckout(false);
     setIsDonating(true);
     try {
-      const res = await axios.post(`${API_URL}/marketplace/checkout/mock`, {
-        type: 'donation',
-        amount: finalAmount,
+      const res = await axios.post(`${API_URL}/shelters/donations/confirm`, {
         shelterId: shelter.id,
         shelterName: shelter.name,
+        amount: finalAmount,
+        paymentIntentId,
       });
-      showToast(`Thank you! ₪${finalAmount} donation processed for ${shelter.name}. Ref: ${res.data?.transactionId || 'OK'}`, 'success');
+      showToast(
+        `Thank you! ₪${finalAmount} donation confirmed for ${shelter.name}. Ref: ${res.data?.transactionId || paymentIntentId}`,
+        'success',
+      );
       onClose();
     } catch (err: any) {
-      const msg = err?.response?.data?.message || 'Donation could not be processed. Please try again.';
+      const msg = err?.response?.data?.message || 'Donation verification failed. Please contact support.';
       showToast(msg, 'error');
     } finally {
       setIsDonating(false);
@@ -105,12 +122,28 @@ export const ShelterDonationModal: React.FC<ShelterDonationModalProps> = ({
         <Button
           variant="primary"
           isLoading={isDonating}
-          onClick={handleProcessDonation}
+          onClick={handleOpenStripeDonation}
           leftIcon={<Heart size={16} fill="currentColor" />}
         >
           Donate ₪{customDonation || donationAmount}
         </Button>
       </div>
+
+      {showStripeCheckout && (
+        <CheckoutModal
+          items={[
+            {
+              name: 'Emergency Shelter Donation (0% Platform Fee)',
+              quantity: 1,
+              price: finalAmount,
+              storeName: shelter.name,
+            },
+          ]}
+          totalAmount={finalAmount}
+          onClose={() => setShowStripeCheckout(false)}
+          onSuccess={handleStripeSuccess}
+        />
+      )}
     </Modal>
   );
 };

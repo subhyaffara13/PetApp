@@ -16,9 +16,6 @@ services:
       - NODE_ENV=production
       - PORT=8080
       - FRONTEND_URL=http://localhost:5173
-      - CLINIC_PORTAL_URL=http://localhost:5174
-      - STORE_PORTAL_URL=http://localhost:5175
-      - ADMIN_PORTAL_URL=http://localhost:5176
       - MONGO_DB_CONNECTION_STRING=${MONGO_DB_CONNECTION_STRING}
       - USE_ATLAS=true
       - JWT_SECRET=${JWT_SECRET}
@@ -38,7 +35,7 @@ services:
     networks:
       - petsos-network
 
-  # 2. Customer React 19 Frontend
+  # 2. Unified Customer & Portal React 19 Frontend
   frontend:
     build:
       context: ./frontend
@@ -47,48 +44,6 @@ services:
     restart: always
     ports:
       - "5173:80"
-    depends_on:
-      - backend
-    networks:
-      - petsos-network
-
-  # 3. Store Merchant Portal
-  store-portal:
-    build:
-      context: ./store-portal
-      dockerfile: Dockerfile
-    container_name: petsos-store-portal
-    restart: always
-    ports:
-      - "5175:80"
-    depends_on:
-      - backend
-    networks:
-      - petsos-network
-
-  # 4. Clinic Emergency & Triage Portal
-  clinic-portal:
-    build:
-      context: ./clinic-portal
-      dockerfile: Dockerfile
-    container_name: petsos-clinic-portal
-    restart: always
-    ports:
-      - "5174:80"
-    depends_on:
-      - backend
-    networks:
-      - petsos-network
-
-  # 5. Super Admin Portal
-  admin-portal:
-    build:
-      context: ./Admin-Portal
-      dockerfile: Dockerfile
-    container_name: petsos-admin-portal
-    restart: always
-    ports:
-      - "5176:80"
     depends_on:
       - backend
     networks:

@@ -5,6 +5,12 @@ jest.mock('stripe', () => {
         id: 'pi_mock_123',
         client_secret: 'sec_mock_123',
       }),
+      retrieve: jest.fn().mockResolvedValue({
+        id: 'pi_test_123',
+        status: 'succeeded',
+        amount: 5000,
+        currency: 'ils',
+      }),
     },
   }));
 });
@@ -187,5 +193,25 @@ describe('MarketplaceService', () => {
     );
     expect(confirmed.paymentStatus).toBe('captured');
     expect(confirmed.status).toBe('confirmed');
+  });
+
+  it('should verify Stripe payment intent and record 0%-fee donation receipt', async () => {
+    const result = await service.confirmDonation({
+      shelterId: 'shelter-1',
+      shelterName: 'Haifa Rescue',
+      amount: 50,
+      paymentIntentId: 'pi_test_123',
+      userId: 'user-1',
+    });
+    expect(result.success).toBe(true);
+    expect(result.transactionId).toBe('pi_test_123');
+    expect(mockReceiptsService.createReceipt).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: 'donation',
+        total: 50,
+        deliveryFee: 0,
+        taxAmount: 0,
+      }),
+    );
   });
 });

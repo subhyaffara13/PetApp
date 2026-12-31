@@ -6,8 +6,46 @@ import {
   IsArray,
   IsBoolean,
   ValidateNested,
+  Min,
+  Max,
 } from 'class-validator';
 import { Type } from 'class-transformer';
+
+export class CreatePaymentIntentDto {
+  @IsNumber()
+  @Min(100)
+  @Max(10000000)
+  amount: number;
+
+  @IsOptional()
+  @IsString()
+  currency?: string;
+}
+
+export class ConfirmOrderPaymentDto {
+  @IsString()
+  @IsNotEmpty()
+  paymentIntentId: string;
+}
+
+export class ConfirmDonationDto {
+  @IsString()
+  @IsNotEmpty()
+  shelterId: string;
+
+  @IsString()
+  @IsNotEmpty()
+  shelterName: string;
+
+  @IsNumber()
+  @Min(1)
+  @Max(100000)
+  amount: number;
+
+  @IsString()
+  @IsNotEmpty()
+  paymentIntentId: string;
+}
 
 export class MarketplaceOrderItemDto {
   @IsString()

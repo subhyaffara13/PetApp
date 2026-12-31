@@ -17,13 +17,11 @@ import { ErrorBoundary } from './Components/ErrorBoundary/ErrorBoundary';
 import { EmergencyPage } from './pages/EmergencyPage/EmergencyPage';
 import { ChatPage } from './pages/ChatPage/ChatPage';
 import { ProfilePage } from './pages/ProfilePage/ProfilePage';
-import { MarketplacePage } from './pages/MarketplacePage/MarketplacePage';
 import { CommunityPage } from './pages/CommunityPage/CommunityPage';
 import './App.css';
 
-// Lazy-loaded unified professional portals
+// Lazy-loaded unified professional portals (StorePortal deferred to version2-modules)
 const ClinicPortalPage = lazy(() => import('./portals/ClinicPortal/App'));
-const StorePortalPage = lazy(() => import('./portals/StorePortal/App'));
 const GroomerPortalPage = lazy(() => import('./portals/GroomerPortal/App'));
 const AdminPortalPage = lazy(() => import('./portals/AdminPortal/App'));
 
@@ -36,7 +34,6 @@ const AppContent = () => {
 
   const isPortal =
     location.pathname.startsWith('/clinic') ||
-    location.pathname.startsWith('/store') ||
     location.pathname.startsWith('/groomer') ||
     location.pathname.startsWith('/admin');
 
@@ -63,7 +60,6 @@ const AppContent = () => {
         >
           <Routes>
             <Route path="/clinic/*" element={<ClinicPortalPage />} />
-            <Route path="/store/*" element={<StorePortalPage />} />
             <Route path="/groomer/*" element={<GroomerPortalPage />} />
             <Route path="/admin/*" element={<AdminPortalPage />} />
           </Routes>
@@ -109,18 +105,10 @@ const AppContent = () => {
             }
           />
           <Route path="/pets" element={<Navigate to="/profile" replace />} />
-          <Route
-            path="/marketplace"
-            element={
-              <ProtectedRoute
-                title="Sign In for Pet Shops & Delivery"
-                description="Browse verified local stores, schedule express delivery, and track past orders."
-              >
-                <MarketplacePage />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="/shops" element={<Navigate to="/marketplace" replace />} />
+          {/* Store & Marketplace deferred to v2 (source moved to version2-modules/) */}
+          <Route path="/marketplace" element={<Navigate to="/" replace />} />
+          <Route path="/shops" element={<Navigate to="/" replace />} />
+          <Route path="/store/*" element={<Navigate to="/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

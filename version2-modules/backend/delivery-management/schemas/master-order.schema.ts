@@ -67,6 +67,8 @@ export const StoreOrderSchema = new Schema<IStoreOrder>(
     targetPrepMinutes: { type: Number },
     prepStartedAt: { type: Date },
     estimatedDeliveryTime: { type: Date },
+    acceptanceDeadlineAt: { type: Date },
+    cancellationReason: { type: String },
     dispatchInfo: { type: DeliveryDispatchSchema, default: () => ({}) },
   },
   { timestamps: true },
@@ -108,3 +110,7 @@ export const MasterOrderSchema = new Schema<IMasterOrder>(
 
 MasterOrderSchema.index({ deliveryLocation: '2dsphere' });
 MasterOrderSchema.index({ 'storeOrders.storeId': 1, 'storeOrders.status': 1 });
+MasterOrderSchema.index({
+  'storeOrders.status': 1,
+  'storeOrders.acceptanceDeadlineAt': 1,
+});

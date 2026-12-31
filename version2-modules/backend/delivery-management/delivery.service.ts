@@ -198,6 +198,11 @@ export class DeliveryService {
       const deliveryFee = store?.isBusyMode ? 35 : 25;
       const platformFee = 5;
 
+      const isEmergencySubOrder = storeItems.some((i) => i.isEmergencyItem);
+      const acceptanceDeadlineAt = new Date(
+        Date.now() + (isEmergencySubOrder ? 180000 : 300000),
+      );
+
       storeOrders.push({
         _id: new Types.ObjectId(),
         storeId: new Types.ObjectId(
@@ -215,6 +220,7 @@ export class DeliveryService {
         subtotalAmount: subtotal,
         deliveryFee,
         platformFee,
+        acceptanceDeadlineAt,
       });
 
       grandTotal += subtotal + deliveryFee + platformFee;

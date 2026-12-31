@@ -3,6 +3,7 @@ import axios from 'axios';
 import { X, Package, RotateCcw, Calendar, FileText } from 'lucide-react';
 import { DigitalReceiptModal } from '../DigitalReceiptModal/DigitalReceiptModal';
 import type { ReceiptData } from '../DigitalReceiptModal/DigitalReceiptModal';
+import { useAuth } from '../../context/AuthContext';
 import './PastOrdersDrawer.css';
 
 interface PastOrdersDrawerProps {
@@ -18,18 +19,21 @@ export const PastOrdersDrawer: React.FC<PastOrdersDrawerProps> = ({
   apiUrl,
   onReorder,
 }) => {
+  const { isAuthenticated } = useAuth();
   const [orders, setOrders] = useState<any[]>([]);
   const [selectedReceipt, setSelectedReceipt] = useState<ReceiptData | null>(null);
 
   useEffect(() => {
-    if (isOpen) {
-      axios.get(`${apiUrl}/marketplace/orders?customerId=default`).then((res) => {
+    if (isOpen && isAuthenticated) {
+      axios.get(`${apiUrl}/marketplace/orders`).then((res) => {
         if (Array.isArray(res.data)) setOrders(res.data);
       }).catch(() => {
         setOrders([]);
       });
+    } else if (isOpen && !isAuthenticated) {
+      setOrders([]);
     }
-  }, [isOpen, apiUrl]);
+  }, [isOpen, isAuthenticated, apiUrl]);
 
   if (!isOpen) return null;
 

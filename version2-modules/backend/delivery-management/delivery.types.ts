@@ -70,6 +70,8 @@ export interface IStoreOrder {
   targetPrepMinutes?: number;
   prepStartedAt?: Date;
   estimatedDeliveryTime?: Date;
+  acceptanceDeadlineAt?: Date;
+  cancellationReason?: string;
   dispatchInfo?: IDeliveryDispatch;
   createdAt: Date;
   updatedAt: Date;

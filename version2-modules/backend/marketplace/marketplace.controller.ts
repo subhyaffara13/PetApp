@@ -18,6 +18,9 @@ import {
   CreateMarketplaceOrderDto,
   AddProductDto,
   UpdateProductDto,
+  CreatePaymentIntentDto,
+  ConfirmOrderPaymentDto,
+  ConfirmDonationDto,
 } from './dto/marketplace.dto';
 
 @Controller('marketplace')
@@ -80,57 +83,64 @@ export class MarketplaceController {
   }
 
   @Get('orders')
+  @UseGuards(JwtAuthGuard)
   async listOrders(
+    @Req() req: any,
     @Query('customerId') customerId?: string,
     @Query('page') page?: string,
     @Query('limit') limit?: string,
   ) {
     const pageNum = page ? parseInt(page, 10) : 1;
     const limitNum = limit ? parseInt(limit, 10) : 20;
-    return this.marketplaceService.getOrders(customerId, pageNum, limitNum);
+    const isPrivileged = ['admin', 'superadmin', 'store'].includes(req.user?.role);
+    const scopedCustomerId = isPrivileged ? customerId : (req.user.id || req.user.sub);
+    return this.marketplaceService.getOrders(scopedCustomerId, pageNum, limitNum);
   }
 
   @Get('orders/:id')
-  async getOrder(@Param('id') id: string) {
-    return this.marketplaceService.getOrder(id);
+  @UseGuards(JwtAuthGuard)
+  async getOrder(@Param('id') id: string, @Req() req: any) {
+    return this.marketplaceService.getOrder(id, req.user);
   }
 
   @Post('orders/:id/payment-confirm')
+  @UseGuards(JwtAuthGuard)
   async confirmOrderPayment(
     @Param('id') id: string,
-    @Body() body: { paymentIntentId?: string },
+    @Body() body: ConfirmOrderPaymentDto,
+    @Req() req: any,
   ) {
     return this.marketplaceService.confirmOrderPayment(
       id,
       body.paymentIntentId,
+      req.user,
     );
   }
 
   /** Creates a Stripe PaymentIntent and returns the clientSecret for the frontend Elements form */
   @Post('payment-intent')
-  async createPaymentIntent(
-    @Body() body: { amount: number; currency?: string },
-  ) {
+  @UseGuards(JwtAuthGuard)
+  async createPaymentIntent(@Body() body: CreatePaymentIntentDto) {
     return this.marketplaceService.createPaymentIntent(
       body.amount,
       body.currency || 'ils',
     );
   }
 
-  @Post('checkout/mock')
-  async mockCheckout(@Body() body: any, @Req() req: any) {
-    const userId = req.user?.id || req.user?.sub || 'anonymous';
-    return {
-      success: true,
-      transactionId: `mock_tx_${Date.now()}`,
-      amount: body.amount,
-      type: body.type || 'checkout',
+  /** Confirms a verified Stripe shelter donation and generates a 0%-fee receipt */
+  @Post('donations/confirm')
+  @UseGuards(JwtAuthGuard)
+  async confirmDonation(@Body() body: ConfirmDonationDto, @Req() req: any) {
+    const userId = req.user?.id || req.user?.sub;
+    return this.marketplaceService.confirmDonation({
       shelterId: body.shelterId,
       shelterName: body.shelterName,
+      amount: body.amount,
+      paymentIntentId: body.paymentIntentId,
       userId,
-      timestamp: new Date().toISOString(),
-      message: 'Mock payment processed successfully',
-    };
+      customerName: req.user?.name,
+      customerEmail: req.user?.email,
+    });
   }
 
   @Post('shops/:shopId/products')

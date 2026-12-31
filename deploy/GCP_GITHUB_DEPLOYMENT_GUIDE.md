@@ -13,8 +13,8 @@ Run these commands in PowerShell or Google Cloud Shell:
 $PROJECT_ID = "YOUR_GCP_PROJECT_ID"
 gcloud config set project $PROJECT_ID
 
-# 2. Choose your deployment region (me-west1 for Tel Aviv / Middle East, or us-central1)
-$REGION = "me-west1"
+# 2. Choose your deployment region (europe-west1 matches .github/workflows/deploy-gcp.yml)
+$REGION = "europe-west1"
 
 # 3. Enable required Google Cloud APIs
 gcloud services enable run.googleapis.com `
@@ -96,9 +96,9 @@ Once your secrets are added:
 
 2. **Watch the live deployment**:
    Go to the **Actions** tab on your GitHub repository. The `Deploy to Google Cloud Run via GitHub` workflow will automatically:
-   - Run all 30 unit tests across 7 test suites
+   - Run all unit tests and compile the NestJS backend
    - Build lean multi-stage Docker images
    - Deploy `petsos-api` (Backend) to Cloud Run
-   - Inject the live backend URL into the customer frontend and portals
-   - Deploy `petsos-frontend`, `petsos-clinic-portal`, `petsos-store-portal`, and `petsos-admin-portal` to Cloud Run
-   - Output your live HTTPS URLs for each application!
+   - Inject the live backend URL into the unified `petsos-frontend` (which serves `/clinic`, `/groomer`, and `/admin` under one domain)
+   - Deploy `petsos-frontend` to Cloud Run
+   - Output your live HTTPS URLs!

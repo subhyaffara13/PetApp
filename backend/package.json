@@ -36,6 +36,7 @@
     "@nestjs/platform-socket.io": "^11.1.28",
     "@nestjs/throttler": "^6.5.0",
     "@nestjs/websockets": "^11.1.28",
+    "@sentry/nestjs": "^11.23.0",
     "@types/bcrypt": "^6.0.0",
     "@types/multer": "^2.2.0",
     "@types/passport-jwt": "^4.0.1",
@@ -47,7 +48,7 @@
     "cloudinary": "^2.11.0",
     "ioredis": "^6.0.0",
     "mongoose": "^9.9.1",
-    "multer": "2.4.0",
+    "multer": "^2.5.0",
     "openai": "^7.4.0",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
@@ -84,7 +85,7 @@
     "typescript-eslint": "^8.20.0"
   },
   "overrides": {
-    "multer": "2.4.0"
+    "multer": "^2.5.0"
   },
   "jest": {
     "moduleFileExtensions": [

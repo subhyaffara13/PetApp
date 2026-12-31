@@ -4,7 +4,6 @@ import {
   AlertTriangle,
   MessageCircle,
   PawPrint,
-  ShoppingBag,
   Sparkles,
 } from 'lucide-react';
 import { useTranslation } from '../../context/LanguageContext';
@@ -23,7 +22,8 @@ const navItems: NavItem[] = [
   { path: '/chat', translationKey: 'nav.assistant', defaultLabel: 'Assistant', icon: MessageCircle },
   { path: '/', translationKey: 'nav.emergency', defaultLabel: 'Emergency', icon: AlertTriangle, isSos: true },
   { path: '/profile', translationKey: 'nav.pets', defaultLabel: 'Health & Pets', icon: PawPrint },
-  { path: '/marketplace', translationKey: 'nav.shops', defaultLabel: 'Shops', icon: ShoppingBag },
+  // Disabled for v1 (moved to version2-modules):
+  // { path: '/marketplace', translationKey: 'nav.shops', defaultLabel: 'Shops', icon: ShoppingBag },
 ];
 
 export const BottomNav = () => {

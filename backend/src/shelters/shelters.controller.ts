@@ -55,4 +55,24 @@ export class SheltersController {
   async updateAdoptablePet(@Param('id') id: string, @Body() body: any) {
     return this.sheltersService.updateAdoptablePet(id, body);
   }
+
+  // Standalone shelter donation confirmation (isolated from store sales)
+  @Post('donations/confirm')
+  async confirmDonation(
+    @Body()
+    body: {
+      shelterId: string;
+      shelterName: string;
+      amount: number;
+      paymentIntentId: string;
+    },
+  ) {
+    return {
+      status: 'confirmed',
+      transactionId: body.paymentIntentId || `DON-${Date.now()}`,
+      shelterId: body.shelterId,
+      shelterName: body.shelterName,
+      amount: body.amount,
+    };
+  }
 }

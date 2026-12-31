@@ -32,10 +32,6 @@ jobs:
         working-directory: ./backend
         run: npm audit --audit-level=high --omit=dev
 
-      - name: Audit Admin Portal Dependencies
-        working-directory: ./Admin-Portal
-        run: npm audit --audit-level=high --omit=dev
-
   # =============================================================
   # 2. Backend Test, Lint & Compile
   # =============================================================
@@ -86,39 +82,6 @@ jobs:
         working-directory: ./frontend
         run: npm ci
 
-      - name: Build Customer Vite SPA
+      - name: Build Unified Frontend & Portals Vite SPA
         working-directory: ./frontend
         run: npm run build
-
-  # =============================================================
-  # 4. Portals Verification (Clinic, Store, Admin)
-  # =============================================================
-  portals-build:
-    name: Revenue Portals Build Verification
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Build Clinic Portal
-        working-directory: ./clinic-portal
-        run: |
-          npm ci
-          npm run build
-
-      - name: Build Store Merchant Portal
-        working-directory: ./store-portal
-        run: |
-          npm ci
-          npm run build
-
-      - name: Build Admin Portal
-        working-directory: ./Admin-Portal
-        run: |
-          npm ci
-          npm run build

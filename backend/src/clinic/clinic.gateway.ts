@@ -8,31 +8,11 @@ import {
 import { Server, Socket } from 'socket.io';
 import { Logger } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { corsOriginValidator } from '../utils/cors';
 
 @WebSocketGateway({
   cors: {
-    origin: (
-      origin: string,
-      callback: (err: Error | null, allow?: boolean) => void,
-    ) => {
-      if (!origin) return callback(null, true);
-      const allowedOrigins = [
-        'http://localhost:5173',
-        'http://localhost:5174',
-        'http://localhost:5175',
-        'http://localhost:5176',
-      ];
-      const envOrigins = (process.env.CORS_ORIGINS || '')
-        .split(',')
-        .map((o) => o.trim())
-        .filter(Boolean);
-      const allowed =
-        allowedOrigins.includes(origin) ||
-        envOrigins.includes(origin) ||
-        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ||
-        process.env.NODE_ENV !== 'production';
-      return callback(null, allowed);
-    },
+    origin: corsOriginValidator,
     credentials: true,
   },
   namespace: '/clinic-status',

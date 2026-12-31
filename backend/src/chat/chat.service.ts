@@ -172,9 +172,9 @@ You can directly set up and register pet profiles into PetSOS through natural co
 Only output this code block when you have gathered the details and are creating the pet profile.`;
 
 const GEMINI_MODELS = [
+  'gemini-2.0-flash',
   'gemini-1.5-flash',
   'gemini-1.5-pro',
-  'gemini-2.0-flash',
 ];
 
 @Injectable()
@@ -424,28 +424,38 @@ export class ChatService {
 
       // 3. Try calling Google Gemini AI (if not emergency)
       if (!isEmergency && this.genAI) {
+        // Build strictly alternating user/model history (Gemini rejects consecutive same-role turns or leading model turns)
+        const sanitizedHistory: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [];
+        for (const msg of history.slice(-10)) {
+          const text = typeof msg?.content === 'string' ? msg.content.trim() : '';
+          if (!text) continue;
+          const role: 'user' | 'model' = msg.role === 'assistant' ? 'model' : 'user';
+          if (sanitizedHistory.length === 0 && role === 'model') continue;
+          if (
+            sanitizedHistory.length > 0 &&
+            sanitizedHistory[sanitizedHistory.length - 1].role === role
+          ) {
+            sanitizedHistory[sanitizedHistory.length - 1].parts[0].text += `\n${text}`;
+            continue;
+          }
+          sanitizedHistory.push({ role, parts: [{ text }] });
+        }
+        // If last history entry is 'user', drop it so sendMessage() doesn't create consecutive 'user' turns
+        if (
+          sanitizedHistory.length > 0 &&
+          sanitizedHistory[sanitizedHistory.length - 1].role === 'user'
+        ) {
+          sanitizedHistory.pop();
+        }
+
         for (const modelName of GEMINI_MODELS) {
           try {
-            const model = this.genAI.getGenerativeModel({ model: modelName });
+            const model = this.genAI.getGenerativeModel({
+              model: modelName,
+              systemInstruction: fullSystemPrompt,
+            });
             const chat = model.startChat({
-              history: [
-                {
-                  role: 'user',
-                  parts: [{ text: 'System instructions: ' + fullSystemPrompt }],
-                },
-                {
-                  role: 'model',
-                  parts: [
-                    {
-                      text: 'Hey! Got it completely. I am your chill, friendly pet companion. I will chat warmly and naturally, help fill out pet profiles conversationally, never play doctor or diagnose illnesses, and only flag true life-threatening emergencies.',
-                    },
-                  ],
-                },
-                ...history.slice(-10).map((msg) => ({
-                  role: msg.role === 'assistant' ? 'model' : 'user',
-                  parts: [{ text: msg.content }],
-                })),
-              ],
+              history: sanitizedHistory,
             });
 
             const parts: any[] = [{ text: message }];

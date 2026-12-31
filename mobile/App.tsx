@@ -6,12 +6,11 @@ import { HeaderBar } from './src/components/HeaderBar';
 import { EmergencyScreen } from './src/screens/EmergencyScreen';
 import { PassportScreen } from './src/screens/PassportScreen';
 import { CommunityScreen } from './src/screens/CommunityScreen';
-import { MarketplaceScreen } from './src/screens/MarketplaceScreen';
 import { ChatScreen } from './src/screens/ChatScreen';
 import { ClinicPortalScreen } from './src/screens/clinic/ClinicPortalScreen';
-import { StorePortalScreen } from './src/screens/store/StorePortalScreen';
 
-type CustomerTab = 'emergency' | 'passport' | 'community' | 'marketplace' | 'chat';
+// Store & Marketplace deferred to v2 (source moved to version2-modules/mobile/)
+type CustomerTab = 'emergency' | 'passport' | 'community' | 'chat';
 
 function MainAppContent() {
   const { portalMode } = useAuth();
@@ -23,12 +22,7 @@ function MainAppContent() {
       return <ClinicPortalScreen />;
     }
 
-    // 2. Store Merchant Portal Mode
-    if (portalMode === 'store') {
-      return <StorePortalScreen />;
-    }
-
-    // 3. Customer / Pet Parent Mode (Tabs)
+    // 2. Customer / Pet Parent Mode (Tabs)
     switch (activeTab) {
       case 'emergency':
         return <EmergencyScreen />;
@@ -38,8 +32,6 @@ function MainAppContent() {
         return <ChatScreen />;
       case 'passport':
         return <PassportScreen />;
-      case 'marketplace':
-        return <MarketplaceScreen />;
       default:
         return <EmergencyScreen />;
     }
@@ -77,11 +69,7 @@ function MainAppContent() {
             <Text style={[styles.navIcon, activeTab === 'passport' && styles.navActive]}>🐾</Text>
             <Text style={[styles.navLabel, activeTab === 'passport' && styles.navLabelActive]}>Passports</Text>
           </TouchableOpacity>
-
-          <TouchableOpacity style={styles.navItem} onPress={() => setActiveTab('marketplace')}>
-            <Text style={[styles.navIcon, activeTab === 'marketplace' && styles.navActive]}>🛍️</Text>
-            <Text style={[styles.navLabel, activeTab === 'marketplace' && styles.navLabelActive]}>Marketplace</Text>
-          </TouchableOpacity>
+          {/* Marketplace tab disabled for v1 (moved to version2-modules/) */}
         </View>
       )}
     </SafeAreaView>

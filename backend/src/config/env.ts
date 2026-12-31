@@ -11,9 +11,6 @@ const envSchema = z.object({
 
   // --- App URLs -----------------------------------------------
   FRONTEND_URL: z.string().default('http://localhost:5173'),
-  CLINIC_PORTAL_URL: z.string().default('http://localhost:5174'),
-  STORE_PORTAL_URL: z.string().default('http://localhost:5175'),
-  ADMIN_PORTAL_URL: z.string().default('http://localhost:5176'),
 
   // --- Database -----------------------------------------------
   MONGO_DB_CONNECTION_STRING: z.string().optional(),

@@ -2,6 +2,7 @@ import {
   Injectable,
   NotFoundException,
   BadRequestException,
+  ForbiddenException,
   Logger,
   OnModuleInit,
 } from '@nestjs/common';
@@ -568,10 +569,24 @@ export class MarketplaceService implements OnModuleInit {
     return filtered.slice(skip, skip + safeLimit);
   }
 
-  /** Marks an order as paid (called after a successful Stripe payment) */
+  private assertOrderAccess(
+    order: { customerId?: string },
+    requester?: { id?: string; sub?: string; role?: string },
+  ) {
+    if (!requester) return;
+    const role = requester.role;
+    if (role === 'admin' || role === 'superadmin' || role === 'store') return;
+    const requesterId = requester.id || requester.sub;
+    if (!order.customerId || order.customerId !== requesterId) {
+      throw new ForbiddenException('You do not have access to this order.');
+    }
+  }
+
+  /** Marks an order as paid after verifying authorization and Stripe payment status */
   async confirmOrderPayment(
     id: string,
     paymentIntentId?: string,
+    requester?: { id?: string; sub?: string; role?: string },
   ): Promise<any> {
     let order: any;
     try {
@@ -581,6 +596,17 @@ export class MarketplaceService implements OnModuleInit {
       order = this.inMemoryOrders.find((o) => o._id === id);
     }
     if (!order) throw new NotFoundException(`Order ${id} not found`);
+
+    this.assertOrderAccess(order, requester);
+
+    if (this.stripe && paymentIntentId) {
+      const intent = await this.stripe.paymentIntents.retrieve(paymentIntentId);
+      if (intent.status !== 'succeeded' && intent.status !== 'requires_capture') {
+        throw new BadRequestException(
+          `Payment intent ${paymentIntentId} is not completed (status: ${intent.status}).`,
+        );
+      }
+    }
 
     const update = {
       paymentStatus: 'captured',
@@ -599,17 +625,98 @@ export class MarketplaceService implements OnModuleInit {
     }
   }
 
-  async getOrder(id: string): Promise<any> {
+  async getOrder(
+    id: string,
+    requester?: { id?: string; sub?: string; role?: string },
+  ): Promise<any> {
     try {
       const order = await this.orderModel.findById(id).exec();
-      if (order) return order;
+      if (order) {
+        this.assertOrderAccess(order, requester);
+        return order;
+      }
     } catch (err) {
-      // Fallback
+      if (err instanceof ForbiddenException) throw err;
     }
 
     const localOrder = this.inMemoryOrders.find((o) => o._id === id);
     if (!localOrder) throw new NotFoundException(`Order ${id} not found`);
+    this.assertOrderAccess(localOrder, requester);
     return localOrder;
+  }
+
+  /** Verifies a Stripe PaymentIntent and records a 0%-fee shelter donation receipt */
+  async confirmDonation(dto: {
+    shelterId: string;
+    shelterName: string;
+    amount: number;
+    paymentIntentId: string;
+    userId: string;
+    customerName?: string;
+    customerEmail?: string;
+  }): Promise<{
+    success: boolean;
+    transactionId: string;
+    amount: number;
+    shelterId: string;
+    shelterName: string;
+    timestamp: string;
+  }> {
+    if (!this.stripe) {
+      throw new BadRequestException('Stripe is not configured on the server.');
+    }
+    const intent = await this.stripe.paymentIntents.retrieve(dto.paymentIntentId);
+    if (intent.status !== 'succeeded') {
+      throw new BadRequestException(
+        `Donation payment has not succeeded (status: ${intent.status}).`,
+      );
+    }
+    const expectedMinorUnits = Math.round(dto.amount * 100);
+    if (typeof intent.amount === 'number' && intent.amount < expectedMinorUnits) {
+      throw new BadRequestException('Payment amount does not match donation amount.');
+    }
+
+    const receiptOrderId = `don-${Date.now()}`;
+    try {
+      await this.receiptsService.createReceipt({
+        userId: dto.userId,
+        customerName: dto.customerName || 'PetSOS Supporter',
+        customerEmail: dto.customerEmail || 'supporter@petsos.app',
+        orderId: receiptOrderId,
+        type: 'donation',
+        providerName: dto.shelterName,
+        providerAddress: 'Verified Animal Shelter',
+        items: [
+          {
+            name: `Emergency Shelter Donation (${dto.shelterName})`,
+            quantity: 1,
+            unitPrice: dto.amount,
+            lineTotal: dto.amount,
+          },
+        ],
+        subtotal: dto.amount,
+        deliveryFee: 0,
+        taxAmount: 0,
+        total: dto.amount,
+        currency: (intent.currency || 'ils').toUpperCase(),
+        paymentMethod: {
+          type: 'stripe',
+          transactionId: dto.paymentIntentId,
+        },
+        paymentStatus: 'paid',
+      });
+    } catch (err) {
+      this.logger.warn(`Donation receipt creation warning: ${err}`);
+    }
+
+    return {
+      success: true,
+      transactionId: dto.paymentIntentId,
+      amount: dto.amount,
+      shelterId: dto.shelterId,
+      shelterName: dto.shelterName,
+      timestamp: new Date().toISOString(),
+    };
   }
 
   /** Creates a Stripe PaymentIntent and returns { clientSecret } to the frontend */

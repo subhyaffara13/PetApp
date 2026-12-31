@@ -8,10 +8,8 @@ import { AppService } from './app.service';
 import { EmergencyModule } from './emergency/emergency.module';
 import { ChatModule } from './chat/chat.module';
 import { PetProfileModule } from './pet-profile/pet-profile.module';
-import { MarketplaceModule } from './marketplace/marketplace.module';
 import { ClinicModule } from './clinic/clinic.module';
 import { CommunityModule } from './community/community.module';
-import { DeliveryManagementModule } from './delivery-management/delivery-management.module';
 import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
 import { UploadModule } from './upload/upload.module';
@@ -72,10 +70,9 @@ const logger = new Logger('MongoConnection');
     EmergencyModule,
     ChatModule,
     PetProfileModule,
-    MarketplaceModule,
+    // Deferred to v2 (moved to version2-modules/backend/): MarketplaceModule, DeliveryManagementModule
     ClinicModule,
     CommunityModule,
-    DeliveryManagementModule,
     AdminModule,
     AuthModule,
     UploadModule,
